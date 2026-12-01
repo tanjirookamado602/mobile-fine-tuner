@@ -548,6 +548,14 @@ if(BUILD_TESTS)
         add_test(NAME SelectedTokenLMLoss COMMAND test_selected_token_lm_loss)
     endif()
 
+    if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/finetune_ops/core/test_softmax_double_accumulation.cpp)
+        add_executable(test_softmax_double_accumulation
+            finetune_ops/core/test_softmax_double_accumulation.cpp
+        )
+        target_link_libraries(test_softmax_double_accumulation operators)
+        add_test(NAME SoftmaxDoubleAccumulation COMMAND test_softmax_double_accumulation)
+    endif()
+
     if(EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/finetune_ops/core/test_tokenizer_factory.cpp)
         add_executable(test_tokenizer_factory
             finetune_ops/core/test_tokenizer_factory.cpp

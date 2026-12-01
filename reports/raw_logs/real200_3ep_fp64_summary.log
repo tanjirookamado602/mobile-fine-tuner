@@ -1,0 +1,13 @@
+=== Real 200-Image x 3-Epoch COCO Training (150 B=4 Steps, lr=1e-4 Warmup+Cosine, clip=1.0) ===
+  C++ FP32 vs PT FP64 : med_rel=4.140e-07, max_rel=2.643e-06 (Step 130), <=1e-5: 150/150
+  PT  FP32 vs PT FP64 : med_rel=1.421e-05, max_rel=5.415e-05 (Step 146), <=1e-5: 48/150
+  C++ FP32 vs PT FP32 : med_rel=1.474e-05, max_rel=5.546e-05 (Step 148), <=1e-5: 47/150
+  Epoch 1 Mean: FP64=4.197336 | C++=4.197337 (vs64=4.58e-08) | PT32=4.197285 (vs64=1.24e-05)
+  Epoch 2 Mean: FP64=3.646367 | C++=3.646367 (vs64=2.05e-07) | PT32=3.646305 (vs64=1.68e-05)
+  Epoch 3 Mean: FP64=3.555639 | C++=3.555641 (vs64=4.03e-07) | PT32=3.555575 (vs64=1.81e-05)
+    Step   1: FP64=5.509566 | C++=5.509565 (vs64=2.46e-07) | PT32=5.509521 (vs64=8.30e-06)
+    Step  10: FP64=5.275715 | C++=5.275713 (vs64=3.47e-07) | PT32=5.275646 (vs64=1.31e-05)
+    Step  50: FP64=3.350301 | C++=3.350303 (vs64=5.29e-07) | PT32=3.350241 (vs64=1.80e-05)
+    Step 100: FP64=3.484893 | C++=3.484891 (vs64=4.95e-07) | PT32=3.484790 (vs64=2.94e-05)
+    Step 150: FP64=3.745733 | C++=3.745741 (vs64=2.35e-06) | PT32=3.745585 (vs64=3.95e-05)
+Saved reports/figures/real200_3ep_cpp_vs_pt.png

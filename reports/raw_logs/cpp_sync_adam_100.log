@@ -1,0 +1,122 @@
+========================================================================
+  MobileFineTuner: 5-Step Exact Parity Verification (C++ Runner)       
+========================================================================
+  Step 1 Gradients (C++):
+    grad ln_w      : norm=0.077186
+    grad ln_b      : norm=0.085083
+    grad W1        : norm=3.569797
+    grad b1        : norm=0.141704
+    grad W2        : norm=3.791668
+    grad b2        : norm=0.404390
+    grad scale     : norm=4.668503
+    grad pos_embed : norm=11.906701
+  Step 1 Updated Weights (C++):
+    after step1 ln_w      : norm=27.713331
+    after step1 ln_b      : norm=0.027712
+    after step1 W1        : norm=17.302882
+    after step1 b1        : norm=0.620380
+    after step1 W2        : norm=17.300717
+    after step1 b2        : norm=0.562945
+    after step1 scale     : norm=0.014478
+    after step1 pos_embed : norm=3.710175
+    scale value after step1 = 0.014478
+  C++ (FP32) Step 1: Loss = 5.120463 | Time = 12209.6 ms | VmRSS = 2366.4 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 2: Loss = 4.557734 | Time = 11982.0 ms | VmRSS = 2366.5 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 3: Loss = 4.565306 | Time = 16924.2 ms | VmRSS = 2364.8 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 4: Loss = 3.968667 | Time = 22041.6 ms | VmRSS = 2364.6 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 5: Loss = 3.719374 | Time = 16989.1 ms | VmRSS = 2364.6 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 6: Loss = 3.443237 | Time = 19393.6 ms | VmRSS = 2364.6 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 7: Loss = 3.189278 | Time = 20942.3 ms | VmRSS = 2364.6 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 8: Loss = 2.854025 | Time = 23592.1 ms | VmRSS = 2364.5 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 9: Loss = 2.555200 | Time = 17480.8 ms | VmRSS = 2364.6 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 10: Loss = 2.201058 | Time = 17050.5 ms | VmRSS = 2364.5 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 11: Loss = 1.948760 | Time = 19658.7 ms | VmRSS = 2364.6 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 12: Loss = 1.704578 | Time = 17555.4 ms | VmRSS = 2364.6 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 13: Loss = 1.483844 | Time = 18315.7 ms | VmRSS = 2364.5 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 14: Loss = 1.246297 | Time = 17307.4 ms | VmRSS = 2364.4 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 15: Loss = 0.997842 | Time = 18436.5 ms | VmRSS = 2364.4 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 16: Loss = 0.866164 | Time = 20599.6 ms | VmRSS = 2364.4 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 17: Loss = 0.742934 | Time = 15624.7 ms | VmRSS = 2364.5 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 18: Loss = 0.797778 | Time = 18560.2 ms | VmRSS = 2364.4 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 19: Loss = 0.680682 | Time = 18399.4 ms | VmRSS = 2364.4 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 20: Loss = 1.646828 | Time = 17673.0 ms | VmRSS = 2364.5 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 21: Loss = 1.190152 | Time = 16426.2 ms | VmRSS = 2364.5 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 22: Loss = 1.213163 | Time = 15400.2 ms | VmRSS = 2364.4 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 23: Loss = 1.160468 | Time = 21435.7 ms | VmRSS = 2364.6 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 24: Loss = 1.059078 | Time = 19932.3 ms | VmRSS = 2364.3 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 25: Loss = 0.953248 | Time = 19898.7 ms | VmRSS = 2364.4 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 26: Loss = 0.876004 | Time = 21235.0 ms | VmRSS = 2364.5 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 27: Loss = 0.816640 | Time = 19668.5 ms | VmRSS = 2364.4 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 28: Loss = 0.758155 | Time = 20567.4 ms | VmRSS = 2364.3 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 29: Loss = 0.703069 | Time = 18868.4 ms | VmRSS = 2364.7 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 30: Loss = 0.666107 | Time = 20314.1 ms | VmRSS = 2364.5 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 31: Loss = 0.632402 | Time = 17764.5 ms | VmRSS = 2364.2 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 32: Loss = 0.605281 | Time = 19229.3 ms | VmRSS = 2364.2 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 33: Loss = 0.588337 | Time = 18779.9 ms | VmRSS = 2364.1 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 34: Loss = 0.580080 | Time = 22257.2 ms | VmRSS = 2363.9 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 35: Loss = 0.575798 | Time = 20318.6 ms | VmRSS = 2363.8 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 36: Loss = 0.568579 | Time = 16157.1 ms | VmRSS = 2363.8 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 37: Loss = 0.568838 | Time = 18865.1 ms | VmRSS = 2363.8 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 38: Loss = 0.560530 | Time = 20674.4 ms | VmRSS = 2362.6 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 39: Loss = 0.559856 | Time = 21831.2 ms | VmRSS = 2363.9 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 40: Loss = 0.553454 | Time = 19854.2 ms | VmRSS = 2363.7 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 41: Loss = 0.553342 | Time = 20440.4 ms | VmRSS = 2363.9 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 42: Loss = 0.547448 | Time = 17602.3 ms | VmRSS = 2363.8 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 43: Loss = 0.543388 | Time = 16360.0 ms | VmRSS = 2363.8 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 44: Loss = 0.541112 | Time = 17837.3 ms | VmRSS = 2363.9 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 45: Loss = 0.538807 | Time = 18140.0 ms | VmRSS = 2363.8 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 46: Loss = 0.536206 | Time = 18960.8 ms | VmRSS = 2363.7 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 47: Loss = 0.533938 | Time = 34683.5 ms | VmRSS = 2362.2 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 48: Loss = 0.531770 | Time = 5317.8 ms | VmRSS = 2362.8 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 49: Loss = 0.529845 | Time = 12899.3 ms | VmRSS = 2362.7 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 50: Loss = 0.527953 | Time = 19508.4 ms | VmRSS = 2362.8 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 51: Loss = 0.526151 | Time = 21814.9 ms | VmRSS = 2362.8 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 52: Loss = 0.524533 | Time = 15860.8 ms | VmRSS = 2362.8 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 53: Loss = 0.523139 | Time = 16658.0 ms | VmRSS = 2362.8 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 54: Loss = 0.521759 | Time = 17815.2 ms | VmRSS = 2362.8 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 55: Loss = 0.520440 | Time = 16507.8 ms | VmRSS = 2362.7 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 56: Loss = 0.519114 | Time = 16862.1 ms | VmRSS = 2362.9 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 57: Loss = 0.517881 | Time = 17783.9 ms | VmRSS = 2362.8 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 58: Loss = 0.516916 | Time = 16818.2 ms | VmRSS = 2362.9 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 59: Loss = 0.516000 | Time = 13778.9 ms | VmRSS = 2362.8 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 60: Loss = 0.514977 | Time = 19041.3 ms | VmRSS = 2362.7 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 61: Loss = 0.513991 | Time = 16353.4 ms | VmRSS = 2362.7 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 62: Loss = 0.513164 | Time = 17368.3 ms | VmRSS = 2362.7 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 63: Loss = 0.512276 | Time = 14062.3 ms | VmRSS = 2362.7 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 64: Loss = 0.511297 | Time = 15683.6 ms | VmRSS = 2362.8 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 65: Loss = 0.510444 | Time = 16356.1 ms | VmRSS = 2362.8 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 66: Loss = 0.509632 | Time = 16723.3 ms | VmRSS = 2362.6 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 67: Loss = 0.508814 | Time = 18063.7 ms | VmRSS = 2362.6 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 68: Loss = 0.508075 | Time = 18672.8 ms | VmRSS = 2362.6 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 69: Loss = 0.507380 | Time = 14396.1 ms | VmRSS = 2362.8 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 70: Loss = 0.506704 | Time = 15679.4 ms | VmRSS = 2362.8 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 71: Loss = 0.506026 | Time = 14510.2 ms | VmRSS = 2362.6 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 72: Loss = 0.505314 | Time = 16193.7 ms | VmRSS = 2362.7 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 73: Loss = 0.504670 | Time = 16689.2 ms | VmRSS = 2362.8 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 74: Loss = 0.504057 | Time = 15699.6 ms | VmRSS = 2362.6 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 75: Loss = 0.503509 | Time = 16741.9 ms | VmRSS = 2362.6 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 76: Loss = 0.502950 | Time = 18286.6 ms | VmRSS = 2362.8 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 77: Loss = 0.502369 | Time = 16079.8 ms | VmRSS = 2362.6 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 78: Loss = 0.501825 | Time = 16438.4 ms | VmRSS = 2362.7 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 79: Loss = 0.501315 | Time = 15474.0 ms | VmRSS = 2362.6 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 80: Loss = 0.500845 | Time = 18525.3 ms | VmRSS = 2362.6 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 81: Loss = 0.500376 | Time = 15929.6 ms | VmRSS = 2362.6 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 82: Loss = 0.499902 | Time = 14462.1 ms | VmRSS = 2362.6 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 83: Loss = 0.499445 | Time = 15532.3 ms | VmRSS = 2362.7 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 84: Loss = 0.499024 | Time = 14908.3 ms | VmRSS = 2362.6 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 85: Loss = 0.498625 | Time = 15040.6 ms | VmRSS = 2362.7 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 86: Loss = 0.498235 | Time = 15808.4 ms | VmRSS = 2362.6 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 87: Loss = 0.497852 | Time = 14373.5 ms | VmRSS = 2362.7 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 88: Loss = 0.497489 | Time = 15425.5 ms | VmRSS = 2362.7 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 89: Loss = 0.497154 | Time = 15795.8 ms | VmRSS = 2362.8 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 90: Loss = 0.496835 | Time = 23723.0 ms | VmRSS = 2362.6 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 91: Loss = 0.496520 | Time = 19948.0 ms | VmRSS = 2362.6 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 92: Loss = 0.496221 | Time = 16731.9 ms | VmRSS = 2362.8 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 93: Loss = 0.495937 | Time = 14671.3 ms | VmRSS = 2362.5 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 94: Loss = 0.495660 | Time = 14748.0 ms | VmRSS = 2362.7 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 95: Loss = 0.495378 | Time = 16583.2 ms | VmRSS = 2362.6 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 96: Loss = 0.495105 | Time = 14923.1 ms | VmRSS = 2362.8 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 97: Loss = 0.494850 | Time = 15826.2 ms | VmRSS = 2362.6 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 98: Loss = 0.494604 | Time = 16681.4 ms | VmRSS = 2362.5 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 99: Loss = 0.494357 | Time = 18072.7 ms | VmRSS = 2362.6 MB | VmHWM = 3834.8 MB
+  C++ (FP32) Step 100: Loss = 0.494115 | Time = 14107.5 ms | VmRSS = 2362.6 MB | VmHWM = 3834.8 MB

@@ -26,7 +26,13 @@ cmake_install.cmake
 *.dll
 
 # Model weights and data (too large for GitHub)
+data
 data/
+models
+models/
+examples/qwen_multimodal_projector/train_projector
+examples/qwen_multimodal_projector/profile_memory
+examples/qwen_multimodal_projector/parity_5step_runner
 gemma-3-270m/
 gemma-3-1b/
 **/pretrained/

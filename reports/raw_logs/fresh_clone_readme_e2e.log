@@ -1,0 +1,985 @@
+=== 0. Fresh clone of feature/qwen-multimodal-projector ===
+Cloning into '<REPO_ROOT>/fresh_clone_verify'...
+HEAD: c33e099 feat(multimodal): Qwen2.5-0.5B projector example, Colab reference, and FP64/FP32 parity suite
+
+=== 1. Test bare root-README -DUSE_BLAS=ON (expected to test host cblas.h discovery) ===
+-- The CXX compiler identification is GNU 16.2.1
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- New autograd engine enabled (topological order)
+-- 🚀 BLAS enabled
+-- GPT-2 forward debug print: OFF
+-- Looking for sgemm_
+-- Looking for sgemm_ - not found
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Could NOT find BLAS (missing: BLAS_LIBRARIES) 
+CMake Warning at CMakeLists.txt:188 (message):
+  BLAS not found, falling back to pure C++ implementation
+
+
+-- ✅ Test targets enabled
+-- 
+-- ============================================
+-- Operators configuration summary v2.0.0
+-- ============================================
+-- C++ standard: 17
+-- Stable core:
+--   - Autograd engine: ON
+--   - BLAS acceleration: ON
+--   - Arena allocator: OFF
+-- Developer tools:
+--   - Build tests: ON
+--   - Profiling: OFF
+-- ============================================
+-- 
+-- Configuring done (2.2s)
+-- Generating done (1.0s)
+-- Build files have been written to: <REPO_ROOT>/fresh_clone_verify/operator/build
+[  1%] Building CXX object CMakeFiles/operators.dir/finetune_ops/core/tensor.cpp.o
+[  4%] Building CXX object CMakeFiles/operators.dir/finetune_ops/energy/power_monitor.cpp.o
+[  4%] Building CXX object CMakeFiles/operators.dir/finetune_ops/core/autograd_engine.cpp.o
+[  4%] Building CXX object CMakeFiles/operators.dir/finetune_ops/core/ops.cpp.o
+<REPO_ROOT>/fresh_clone_verify/operator/finetune_ops/core/tensor.cpp: In copy constructor ‘ops::Tensor::Tensor(const ops::Tensor&)’:
+<REPO_ROOT>/fresh_clone_verify/operator/finetune_ops/core/tensor.cpp:116:1: warning: base class ‘class std::enable_shared_from_this<ops::Tensor>’ should be explicitly initialized in the copy constructor [-Wextra]
+  116 | Tensor::Tensor(const Tensor& other)
+      | ^~~~~~
+[  5%] Building CXX object CMakeFiles/operators.dir/finetune_ops/core/backward_functions.cpp.o
+In file included from /usr/include/c++/16/x86_64-redhat-linux/bits/c++allocator.h:33,
+                 from /usr/include/c++/16/bits/allocator.h:46,
+                 from /usr/include/c++/16/string:46,
+                 from <REPO_ROOT>/fresh_clone_verify/operator/finetune_ops/core/dtype.h:5,
+                 from <REPO_ROOT>/fresh_clone_verify/operator/finetune_ops/core/tensor.h:13,
+                 from <REPO_ROOT>/fresh_clone_verify/operator/finetune_ops/core/tensor.cpp:10:
+In member function ‘void std::__new_allocator<_Tp>::construct(_Up*, _Args&& ...) [with _Up = long int; _Args = {long int}; _Tp = long int]’,
+    inlined from ‘static void std::allocator_traits<std::allocator<_CharT> >::construct(allocator_type&, _Up*, _Args&& ...) [with _Up = long int; _Args = {long int}; _Tp = long int]’ at /usr/include/c++/16/bits/alloc_traits.h:714:17,
+    inlined from ‘void std::vector<_Tp, _Alloc>::_M_insert_aux(iterator, _Arg&&) [with _Arg = long int; _Tp = long int; _Alloc = std::allocator<long int>]’ at /usr/include/c++/16/bits/vector.tcc:434:31,
+    inlined from ‘std::vector<_Tp, _Alloc>::iterator std::vector<_Tp, _Alloc>::_M_insert_rval(const_iterator, value_type&&) [with _Tp = long int; _Alloc = std::allocator<long int>]’ at /usr/include/c++/16/bits/vector.tcc:381:17,
+    inlined from ‘std::vector<_Tp, _Alloc>::iterator std::vector<_Tp, _Alloc>::insert(const_iterator, value_type&&) [with _Tp = long int; _Alloc = std::allocator<long int>]’ at /usr/include/c++/16/bits/stl_vector.h:1519:30,
+    inlined from ‘ops::TensorPtr ops::Tensor::unsqueeze(int) const’ at <REPO_ROOT>/fresh_clone_verify/operator/finetune_ops/core/tensor.cpp:387:21:
+/usr/include/c++/16/bits/new_allocator.h:203:11: warning: array subscript -1 is outside array bounds of ‘long int [1152921504606846975]’ [-Warray-bounds=]
+  203 |         { ::new((void *)__p) _Up(std::forward<_Args>(__args)...); }
+      |           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In member function ‘_Tp* std::__new_allocator<_Tp>::allocate(size_type, const void*) [with _Tp = long int]’,
+    inlined from ‘static _Tp* std::allocator_traits<std::allocator<_CharT> >::allocate(allocator_type&, size_type) [with _Tp = long int]’ at /usr/include/c++/16/bits/alloc_traits.h:638:28,
+    inlined from ‘std::_Vector_base<_Tp, _Alloc>::pointer std::_Vector_base<_Tp, _Alloc>::_M_allocate(std::size_t) [with _Tp = long int; _Alloc = std::allocator<long int>]’ at /usr/include/c++/16/bits/stl_vector.h:389:33,
+    inlined from ‘void std::_Vector_base<_Tp, _Alloc>::_M_create_storage(std::size_t) [with _Tp = long int; _Alloc = std::allocator<long int>]’ at /usr/include/c++/16/bits/stl_vector.h:407:44,
+    inlined from ‘std::_Vector_base<_Tp, _Alloc>::_Vector_base(std::size_t, const allocator_type&) [with _Tp = long int; _Alloc = std::allocator<long int>]’ at /usr/include/c++/16/bits/stl_vector.h:341:26,
+    inlined from ‘std::vector<_Tp, _Alloc>::vector(const std::vector<_Tp, _Alloc>&) [with _Tp = long int; _Alloc = std::allocator<long int>]’ at /usr/include/c++/16/bits/stl_vector.h:623:61,
+    inlined from ‘ops::TensorPtr ops::Tensor::unsqueeze(int) const’ at <REPO_ROOT>/fresh_clone_verify/operator/finetune_ops/core/tensor.cpp:386:22:
+/usr/include/c++/16/bits/new_allocator.h:162:75: note: at offset -8 into object of size [8, 9223372036854775800] allocated by ‘operator new’
+  162 |           return static_cast<_Tp*>(_GLIBCXX_OPERATOR_NEW(__n * sizeof(_Tp)));
+      |                                                                           ^
+[  6%] Building CXX object CMakeFiles/operators.dir/finetune_ops/core/quant_io.cpp.o
+[  7%] Building CXX object CMakeFiles/operators.dir/finetune_ops/core/logger.cpp.o
+[  8%] Building CXX object CMakeFiles/operators.dir/finetune_ops/core/memory_manager.cpp.o
+[  9%] Building CXX object CMakeFiles/operators.dir/finetune_ops/core/step_arena.cpp.o
+[ 10%] Building CXX object CMakeFiles/operators.dir/finetune_ops/core/utils.cpp.o
+[ 11%] Building CXX object CMakeFiles/operators.dir/finetune_ops/core/lm_loss.cpp.o
+[ 12%] Building CXX object CMakeFiles/operators.dir/finetune_ops/core/memory_efficient_attention.cpp.o
+[ 13%] Building CXX object CMakeFiles/operators.dir/finetune_ops/core/checkpoint.cpp.o
+[ 14%] Building CXX object CMakeFiles/operators.dir/finetune_ops/memory/parameter_sharder.cpp.o
+[ 15%] Building CXX object CMakeFiles/operators.dir/finetune_ops/core/performance_monitor.cpp.o
+[ 16%] Building CXX object CMakeFiles/operators.dir/finetune_ops/core/tokenizer.cpp.o
+[ 17%] Building CXX object CMakeFiles/operators.dir/finetune_ops/core/tokenizer_bpe.cpp.o
+[ 18%] Building CXX object CMakeFiles/operators.dir/finetune_ops/graph/gemma_model.cpp.o
+[ 19%] Building CXX object CMakeFiles/operators.dir/finetune_ops/graph/gemma_lora_injector.cpp.o
+[ 20%] Building CXX object CMakeFiles/operators.dir/finetune_ops/core/tokenizer_gemma.cpp.o
+[ 21%] Building CXX object CMakeFiles/operators.dir/finetune_ops/graph/safetensors_loader.cpp.o
+[ 22%] Building CXX object CMakeFiles/operators.dir/finetune_ops/graph/gpt2_model.cpp.o
+[ 23%] Building CXX object CMakeFiles/operators.dir/finetune_ops/graph/lora_injector.cpp.o
+[ 24%] Building CXX object CMakeFiles/operators.dir/finetune_ops/graph/model_registry.cpp.o
+[ 25%] Building CXX object CMakeFiles/operators.dir/finetune_ops/graph/auto_model.cpp.o
+[ 26%] Building CXX object CMakeFiles/operators.dir/finetune_ops/graph/qwen_model.cpp.o
+[ 27%] Building CXX object CMakeFiles/operators.dir/finetune_ops/data/mmlu_dataset.cpp.o
+[ 28%] Building CXX object CMakeFiles/operators.dir/finetune_ops/data/wikitext2_dataset.cpp.o
+[ 29%] Building CXX object CMakeFiles/operators.dir/finetune_ops/nn/lora_linear.cpp.o
+[ 30%] Building CXX object CMakeFiles/operators.dir/finetune_ops/optim/optimizer.cpp.o
+[ 31%] Building CXX object CMakeFiles/operators.dir/finetune_ops/optim/adam.cpp.o
+<REPO_ROOT>/fresh_clone_verify/operator/finetune_ops/nn/lora_linear.cpp: In member function ‘ops::TensorPtr ops::LoRALinear::forward(const ops::TensorPtr&) const’:
+<REPO_ROOT>/fresh_clone_verify/operator/finetune_ops/nn/lora_linear.cpp:518:60: warning: variable ‘p_alloc_ms’ set but not used [-Wunused-but-set-variable=]
+  518 |         static double p_quant_ms = 0.0, p_kernel_ms = 0.0, p_alloc_ms = 0.0;
+      |                                                            ^~~~~~~~~~
+[ 32%] Building CXX object CMakeFiles/operators.dir/finetune_ops/optim/trainer.cpp.o
+[ 33%] Building CXX object CMakeFiles/operators.dir/finetune_ops/optim/auto_trainer.cpp.o
+[ 34%] Building CXX object CMakeFiles/operators.dir/finetune_ops/graph/lora_saver.cpp.o
+[ 35%] Building CXX object CMakeFiles/operators.dir/finetune_ops/optim/gemma_trainer.cpp.o
+[ 36%] Linking CXX static library lib/liboperators.a
+[ 36%] Built target operators
+[ 37%] Building CXX object CMakeFiles/test_model_memory_optimizations.dir/finetune_ops/core/test_model_memory_optimizations.cpp.o
+[ 39%] Building CXX object CMakeFiles/test_streaming_attention.dir/finetune_ops/core/test_streaming_attention.cpp.o
+[ 39%] Building CXX object CMakeFiles/test_activation_checkpoint.dir/finetune_ops/core/test_activation_checkpoint.cpp.o
+[ 40%] Building CXX object CMakeFiles/test_parameter_offload.dir/finetune_ops/core/test_parameter_offload.cpp.o
+[ 41%] Linking CXX executable test_parameter_offload
+[ 42%] Linking CXX executable test_streaming_attention
+[ 42%] Built target test_streaming_attention
+[ 42%] Built target test_parameter_offload
+[ 43%] Building CXX object CMakeFiles/test_power_monitor.dir/finetune_ops/energy/test_power_monitor.cpp.o
+[ 44%] Building CXX object CMakeFiles/test_tensor_iteration.dir/finetune_ops/optim/test_tensor_iteration.cpp.o
+[ 45%] Linking CXX executable test_activation_checkpoint
+[ 45%] Built target test_activation_checkpoint
+[ 46%] Building CXX object CMakeFiles/test_qwen_head.dir/finetune_ops/optim/test_qwen_head.cpp.o
+[ 47%] Linking CXX executable test_qwen_head
+[ 47%] Built target test_qwen_head
+[ 48%] Building CXX object CMakeFiles/test_reshape_autograd.dir/finetune_ops/core/test_reshape_autograd.cpp.o
+[ 49%] Linking CXX executable test_power_monitor
+[ 50%] Linking CXX executable test_tensor_iteration
+[ 51%] Linking CXX executable test_model_memory_optimizations
+[ 51%] Built target test_power_monitor
+[ 52%] Building CXX object CMakeFiles/test_qwen_reshape_fd.dir/finetune_ops/graph/test_qwen_reshape_fd.cpp.o
+[ 52%] Built target test_tensor_iteration
+[ 53%] Building CXX object CMakeFiles/test_qkt_softmax_grad.dir/finetune_ops/optim/test_qkt_softmax_grad.cpp.o
+[ 53%] Built target test_model_memory_optimizations
+[ 54%] Building CXX object CMakeFiles/test_rmsnorm_unit.dir/finetune_ops/optim/test_rmsnorm_unit.cpp.o
+[ 55%] Linking CXX executable test_reshape_autograd
+[ 55%] Built target test_reshape_autograd
+[ 56%] Building CXX object CMakeFiles/test_repeat_kv_softmax_grad.dir/finetune_ops/optim/test_repeat_kv_softmax_grad.cpp.o
+[ 57%] Linking CXX executable test_rmsnorm_unit
+[ 58%] Linking CXX executable test_qkt_softmax_grad
+[ 58%] Built target test_qkt_softmax_grad
+[ 59%] Building CXX object CMakeFiles/test_attention_single_layer_backward.dir/finetune_ops/optim/test_attention_single_layer_backward.cpp.o
+[ 59%] Built target test_rmsnorm_unit
+[ 60%] Building CXX object CMakeFiles/test_lora_linear.dir/finetune_ops/nn/test_lora_linear.cpp.o
+[ 61%] Linking CXX executable test_qwen_reshape_fd
+[ 62%] Linking CXX executable test_repeat_kv_softmax_grad
+[ 62%] Built target test_qwen_reshape_fd
+[ 63%] Building CXX object CMakeFiles/test_lora_roundtrip.dir/finetune_ops/graph/test_lora_roundtrip.cpp.o
+[ 63%] Built target test_repeat_kv_softmax_grad
+[ 64%] Building CXX object CMakeFiles/test_model_registry.dir/finetune_ops/graph/test_model_registry.cpp.o
+[ 65%] Linking CXX executable test_attention_single_layer_backward
+[ 65%] Built target test_attention_single_layer_backward
+[ 66%] Linking CXX executable test_model_registry
+[ 67%] Building CXX object CMakeFiles/test_auto_model.dir/finetune_ops/graph/test_auto_model.cpp.o
+[ 68%] Linking CXX executable test_lora_linear
+[ 68%] Built target test_model_registry
+[ 69%] Building CXX object CMakeFiles/test_gpt2_lora_two_step_smoke.dir/finetune_ops/optim/test_gpt2_lora_two_step_smoke.cpp.o
+[ 69%] Built target test_lora_linear
+[ 70%] Building CXX object CMakeFiles/test_gemma_lora_roundtrip.dir/finetune_ops/graph/test_gemma_lora_roundtrip.cpp.o
+[ 71%] Linking CXX executable test_lora_roundtrip
+[ 71%] Built target test_lora_roundtrip
+[ 72%] Building CXX object CMakeFiles/test_memory_efficient_attention_grad.dir/finetune_ops/core/test_memory_efficient_attention_grad.cpp.o
+[ 73%] Linking CXX executable test_memory_efficient_attention_grad
+[ 73%] Built target test_memory_efficient_attention_grad
+[ 74%] Building CXX object CMakeFiles/test_apply_rope_layout.dir/finetune_ops/core/test_apply_rope_layout.cpp.o
+[ 75%] Linking CXX executable test_apply_rope_layout
+[ 76%] Linking CXX executable test_auto_model
+[ 77%] Linking CXX executable test_gpt2_lora_two_step_smoke
+[ 77%] Built target test_apply_rope_layout
+[ 78%] Linking CXX executable test_gemma_lora_roundtrip
+[ 79%] Building CXX object CMakeFiles/test_autograd_leaf_accum.dir/finetune_ops/core/test_autograd_leaf_accum.cpp.o
+[ 79%] Built target test_auto_model
+[ 80%] Building CXX object CMakeFiles/test_dtype_mixed_precision.dir/finetune_ops/core/test_dtype_mixed_precision.cpp.o
+[ 80%] Built target test_gpt2_lora_two_step_smoke
+[ 81%] Building CXX object CMakeFiles/test_tensor_slice.dir/finetune_ops/core/test_tensor_slice.cpp.o
+[ 81%] Built target test_gemma_lora_roundtrip
+[ 82%] Building CXX object CMakeFiles/test_concat.dir/finetune_ops/core/test_concat.cpp.o
+[ 83%] Linking CXX executable test_autograd_leaf_accum
+[ 84%] Linking CXX executable test_tensor_slice
+[ 84%] Built target test_autograd_leaf_accum
+[ 85%] Building CXX object CMakeFiles/test_selected_token_lm_loss.dir/finetune_ops/core/test_selected_token_lm_loss.cpp.o
+[ 85%] Built target test_tensor_slice
+[ 86%] Building CXX object CMakeFiles/test_softmax_double_accumulation.dir/finetune_ops/core/test_softmax_double_accumulation.cpp.o
+[ 87%] Linking CXX executable test_concat
+[ 87%] Built target test_concat
+[ 88%] Building CXX object CMakeFiles/test_tokenizer_factory.dir/finetune_ops/core/test_tokenizer_factory.cpp.o
+[ 89%] Linking CXX executable test_dtype_mixed_precision
+[ 89%] Built target test_dtype_mixed_precision
+[ 90%] Building CXX object CMakeFiles/test_tokenizer_hf_golden.dir/finetune_ops/core/test_tokenizer_hf_golden.cpp.o
+[ 91%] Linking CXX executable test_selected_token_lm_loss
+[ 91%] Built target test_selected_token_lm_loss
+[ 92%] Building CXX object CMakeFiles/test_jsonl_mask_alignment.dir/finetune_ops/data/test_jsonl_mask_alignment.cpp.o
+[ 93%] Linking CXX executable test_tokenizer_factory
+[ 94%] Linking CXX executable test_softmax_double_accumulation
+[ 94%] Built target test_tokenizer_factory
+[ 95%] Building CXX object CMakeFiles/test_gemma_config.dir/finetune_ops/graph/test_gemma_config.cpp.o
+[ 95%] Built target test_softmax_double_accumulation
+[ 96%] Linking CXX executable test_tokenizer_hf_golden
+[ 97%] Building CXX object CMakeFiles/test_gemma_forward.dir/finetune_ops/graph/test_gemma_forward.cpp.o
+[ 97%] Built target test_tokenizer_hf_golden
+[ 98%] Linking CXX executable test_jsonl_mask_alignment
+[ 98%] Built target test_jsonl_mask_alignment
+[ 99%] Linking CXX executable test_gemma_config
+[ 99%] Built target test_gemma_config
+[100%] Linking CXX executable test_gemma_forward
+[100%] Built target test_gemma_forward
+[PASS] bare -DUSE_BLAS=ON built
+
+=== 2. Test projector README Sec 3.1 Option A: -DUSE_BLAS=OFF + ctest ===
+-- The CXX compiler identification is GNU 16.2.1
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- New autograd engine enabled (topological order)
+-- ✅ BLAS disabled (pure C++ memory-first kernels)
+-- GPT-2 forward debug print: OFF
+-- 🔧 BLAS disabled, using pure C++ implementation
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- ✅ Test targets enabled
+-- 
+-- ============================================
+-- Operators configuration summary v2.0.0
+-- ============================================
+-- C++ standard: 17
+-- Stable core:
+--   - Autograd engine: ON
+--   - BLAS acceleration: OFF
+--   - Arena allocator: OFF
+-- Developer tools:
+--   - Build tests: ON
+--   - Profiling: OFF
+-- ============================================
+-- 
+-- Configuring done (1.3s)
+-- Generating done (0.9s)
+-- Build files have been written to: <REPO_ROOT>/fresh_clone_verify/operator/build_tests
+[  3%] Building CXX object CMakeFiles/operators.dir/finetune_ops/energy/power_monitor.cpp.o
+[  3%] Building CXX object CMakeFiles/operators.dir/finetune_ops/core/tensor.cpp.o
+[  3%] Building CXX object CMakeFiles/operators.dir/finetune_ops/core/ops.cpp.o
+[  4%] Building CXX object CMakeFiles/operators.dir/finetune_ops/core/autograd_engine.cpp.o
+[  5%] Building CXX object CMakeFiles/operators.dir/finetune_ops/core/backward_functions.cpp.o
+<REPO_ROOT>/fresh_clone_verify/operator/finetune_ops/core/tensor.cpp: In copy constructor ‘ops::Tensor::Tensor(const ops::Tensor&)’:
+<REPO_ROOT>/fresh_clone_verify/operator/finetune_ops/core/tensor.cpp:116:1: warning: base class ‘class std::enable_shared_from_this<ops::Tensor>’ should be explicitly initialized in the copy constructor [-Wextra]
+  116 | Tensor::Tensor(const Tensor& other)
+      | ^~~~~~
+In file included from /usr/include/c++/16/x86_64-redhat-linux/bits/c++allocator.h:33,
+                 from /usr/include/c++/16/bits/allocator.h:46,
+                 from /usr/include/c++/16/string:46,
+                 from <REPO_ROOT>/fresh_clone_verify/operator/finetune_ops/core/dtype.h:5,
+                 from <REPO_ROOT>/fresh_clone_verify/operator/finetune_ops/core/tensor.h:13,
+                 from <REPO_ROOT>/fresh_clone_verify/operator/finetune_ops/core/tensor.cpp:10:
+In member function ‘void std::__new_allocator<_Tp>::construct(_Up*, _Args&& ...) [with _Up = long int; _Args = {long int}; _Tp = long int]’,
+    inlined from ‘static void std::allocator_traits<std::allocator<_CharT> >::construct(allocator_type&, _Up*, _Args&& ...) [with _Up = long int; _Args = {long int}; _Tp = long int]’ at /usr/include/c++/16/bits/alloc_traits.h:714:17,
+    inlined from ‘void std::vector<_Tp, _Alloc>::_M_insert_aux(iterator, _Arg&&) [with _Arg = long int; _Tp = long int; _Alloc = std::allocator<long int>]’ at /usr/include/c++/16/bits/vector.tcc:434:31,
+    inlined from ‘std::vector<_Tp, _Alloc>::iterator std::vector<_Tp, _Alloc>::_M_insert_rval(const_iterator, value_type&&) [with _Tp = long int; _Alloc = std::allocator<long int>]’ at /usr/include/c++/16/bits/vector.tcc:381:17,
+    inlined from ‘std::vector<_Tp, _Alloc>::iterator std::vector<_Tp, _Alloc>::insert(const_iterator, value_type&&) [with _Tp = long int; _Alloc = std::allocator<long int>]’ at /usr/include/c++/16/bits/stl_vector.h:1519:30,
+    inlined from ‘ops::TensorPtr ops::Tensor::unsqueeze(int) const’ at <REPO_ROOT>/fresh_clone_verify/operator/finetune_ops/core/tensor.cpp:387:21:
+/usr/include/c++/16/bits/new_allocator.h:203:11: warning: array subscript -1 is outside array bounds of ‘long int [1152921504606846975]’ [-Warray-bounds=]
+  203 |         { ::new((void *)__p) _Up(std::forward<_Args>(__args)...); }
+      |           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In member function ‘_Tp* std::__new_allocator<_Tp>::allocate(size_type, const void*) [with _Tp = long int]’,
+    inlined from ‘static _Tp* std::allocator_traits<std::allocator<_CharT> >::allocate(allocator_type&, size_type) [with _Tp = long int]’ at /usr/include/c++/16/bits/alloc_traits.h:638:28,
+    inlined from ‘std::_Vector_base<_Tp, _Alloc>::pointer std::_Vector_base<_Tp, _Alloc>::_M_allocate(std::size_t) [with _Tp = long int; _Alloc = std::allocator<long int>]’ at /usr/include/c++/16/bits/stl_vector.h:389:33,
+    inlined from ‘void std::_Vector_base<_Tp, _Alloc>::_M_create_storage(std::size_t) [with _Tp = long int; _Alloc = std::allocator<long int>]’ at /usr/include/c++/16/bits/stl_vector.h:407:44,
+    inlined from ‘std::_Vector_base<_Tp, _Alloc>::_Vector_base(std::size_t, const allocator_type&) [with _Tp = long int; _Alloc = std::allocator<long int>]’ at /usr/include/c++/16/bits/stl_vector.h:341:26,
+    inlined from ‘std::vector<_Tp, _Alloc>::vector(const std::vector<_Tp, _Alloc>&) [with _Tp = long int; _Alloc = std::allocator<long int>]’ at /usr/include/c++/16/bits/stl_vector.h:623:61,
+    inlined from ‘ops::TensorPtr ops::Tensor::unsqueeze(int) const’ at <REPO_ROOT>/fresh_clone_verify/operator/finetune_ops/core/tensor.cpp:386:22:
+/usr/include/c++/16/bits/new_allocator.h:162:75: note: at offset -8 into object of size [8, 9223372036854775800] allocated by ‘operator new’
+  162 |           return static_cast<_Tp*>(_GLIBCXX_OPERATOR_NEW(__n * sizeof(_Tp)));
+      |                                                                           ^
+[  6%] Building CXX object CMakeFiles/operators.dir/finetune_ops/core/quant_io.cpp.o
+[  7%] Building CXX object CMakeFiles/operators.dir/finetune_ops/core/logger.cpp.o
+[  8%] Building CXX object CMakeFiles/operators.dir/finetune_ops/core/memory_manager.cpp.o
+[  9%] Building CXX object CMakeFiles/operators.dir/finetune_ops/core/step_arena.cpp.o
+[ 10%] Building CXX object CMakeFiles/operators.dir/finetune_ops/core/utils.cpp.o
+[ 11%] Building CXX object CMakeFiles/operators.dir/finetune_ops/core/lm_loss.cpp.o
+[ 12%] Building CXX object CMakeFiles/operators.dir/finetune_ops/core/memory_efficient_attention.cpp.o
+[ 13%] Building CXX object CMakeFiles/operators.dir/finetune_ops/core/checkpoint.cpp.o
+[ 14%] Building CXX object CMakeFiles/operators.dir/finetune_ops/memory/parameter_sharder.cpp.o
+[ 15%] Building CXX object CMakeFiles/operators.dir/finetune_ops/core/performance_monitor.cpp.o
+[ 16%] Building CXX object CMakeFiles/operators.dir/finetune_ops/core/tokenizer.cpp.o
+[ 17%] Building CXX object CMakeFiles/operators.dir/finetune_ops/core/tokenizer_bpe.cpp.o
+[ 18%] Building CXX object CMakeFiles/operators.dir/finetune_ops/graph/gemma_model.cpp.o
+[ 19%] Building CXX object CMakeFiles/operators.dir/finetune_ops/graph/gemma_lora_injector.cpp.o
+[ 20%] Building CXX object CMakeFiles/operators.dir/finetune_ops/core/tokenizer_gemma.cpp.o
+[ 21%] Building CXX object CMakeFiles/operators.dir/finetune_ops/graph/safetensors_loader.cpp.o
+[ 22%] Building CXX object CMakeFiles/operators.dir/finetune_ops/graph/gpt2_model.cpp.o
+[ 23%] Building CXX object CMakeFiles/operators.dir/finetune_ops/graph/lora_injector.cpp.o
+[ 24%] Building CXX object CMakeFiles/operators.dir/finetune_ops/graph/model_registry.cpp.o
+[ 25%] Building CXX object CMakeFiles/operators.dir/finetune_ops/graph/auto_model.cpp.o
+[ 26%] Building CXX object CMakeFiles/operators.dir/finetune_ops/graph/qwen_model.cpp.o
+[ 27%] Building CXX object CMakeFiles/operators.dir/finetune_ops/data/mmlu_dataset.cpp.o
+[ 28%] Building CXX object CMakeFiles/operators.dir/finetune_ops/data/wikitext2_dataset.cpp.o
+[ 29%] Building CXX object CMakeFiles/operators.dir/finetune_ops/nn/lora_linear.cpp.o
+[ 30%] Building CXX object CMakeFiles/operators.dir/finetune_ops/optim/optimizer.cpp.o
+<REPO_ROOT>/fresh_clone_verify/operator/finetune_ops/nn/lora_linear.cpp: In member function ‘ops::TensorPtr ops::LoRALinear::forward(const ops::TensorPtr&) const’:
+<REPO_ROOT>/fresh_clone_verify/operator/finetune_ops/nn/lora_linear.cpp:518:60: warning: variable ‘p_alloc_ms’ set but not used [-Wunused-but-set-variable=]
+  518 |         static double p_quant_ms = 0.0, p_kernel_ms = 0.0, p_alloc_ms = 0.0;
+      |                                                            ^~~~~~~~~~
+[ 31%] Building CXX object CMakeFiles/operators.dir/finetune_ops/optim/adam.cpp.o
+[ 32%] Building CXX object CMakeFiles/operators.dir/finetune_ops/optim/trainer.cpp.o
+[ 33%] Building CXX object CMakeFiles/operators.dir/finetune_ops/optim/auto_trainer.cpp.o
+[ 34%] Building CXX object CMakeFiles/operators.dir/finetune_ops/graph/lora_saver.cpp.o
+[ 35%] Building CXX object CMakeFiles/operators.dir/finetune_ops/optim/gemma_trainer.cpp.o
+[ 36%] Linking CXX static library lib/liboperators.a
+[ 36%] Built target operators
+[ 37%] Building CXX object CMakeFiles/test_model_memory_optimizations.dir/finetune_ops/core/test_model_memory_optimizations.cpp.o
+[ 38%] Building CXX object CMakeFiles/test_parameter_offload.dir/finetune_ops/core/test_parameter_offload.cpp.o
+[ 39%] Building CXX object CMakeFiles/test_streaming_attention.dir/finetune_ops/core/test_streaming_attention.cpp.o
+[ 40%] Building CXX object CMakeFiles/test_activation_checkpoint.dir/finetune_ops/core/test_activation_checkpoint.cpp.o
+[ 41%] Linking CXX executable test_parameter_offload
+[ 41%] Built target test_parameter_offload
+[ 42%] Building CXX object CMakeFiles/test_power_monitor.dir/finetune_ops/energy/test_power_monitor.cpp.o
+[ 43%] Linking CXX executable test_streaming_attention
+[ 43%] Built target test_streaming_attention
+[ 44%] Building CXX object CMakeFiles/test_tensor_iteration.dir/finetune_ops/optim/test_tensor_iteration.cpp.o
+[ 45%] Linking CXX executable test_activation_checkpoint
+[ 45%] Built target test_activation_checkpoint
+[ 46%] Building CXX object CMakeFiles/test_qwen_head.dir/finetune_ops/optim/test_qwen_head.cpp.o
+[ 47%] Linking CXX executable test_power_monitor
+[ 47%] Built target test_power_monitor
+[ 48%] Building CXX object CMakeFiles/test_reshape_autograd.dir/finetune_ops/core/test_reshape_autograd.cpp.o
+[ 49%] Linking CXX executable test_qwen_head
+[ 49%] Built target test_qwen_head
+[ 50%] Building CXX object CMakeFiles/test_qwen_reshape_fd.dir/finetune_ops/graph/test_qwen_reshape_fd.cpp.o
+[ 51%] Linking CXX executable test_tensor_iteration
+[ 52%] Linking CXX executable test_model_memory_optimizations
+[ 52%] Built target test_tensor_iteration
+[ 53%] Building CXX object CMakeFiles/test_qkt_softmax_grad.dir/finetune_ops/optim/test_qkt_softmax_grad.cpp.o
+[ 53%] Built target test_model_memory_optimizations
+[ 54%] Building CXX object CMakeFiles/test_rmsnorm_unit.dir/finetune_ops/optim/test_rmsnorm_unit.cpp.o
+[ 55%] Linking CXX executable test_reshape_autograd
+[ 55%] Built target test_reshape_autograd
+[ 56%] Building CXX object CMakeFiles/test_repeat_kv_softmax_grad.dir/finetune_ops/optim/test_repeat_kv_softmax_grad.cpp.o
+[ 57%] Linking CXX executable test_rmsnorm_unit
+[ 57%] Built target test_rmsnorm_unit
+[ 58%] Building CXX object CMakeFiles/test_attention_single_layer_backward.dir/finetune_ops/optim/test_attention_single_layer_backward.cpp.o
+[ 59%] Linking CXX executable test_qkt_softmax_grad
+[ 59%] Built target test_qkt_softmax_grad
+[ 60%] Building CXX object CMakeFiles/test_lora_linear.dir/finetune_ops/nn/test_lora_linear.cpp.o
+[ 61%] Linking CXX executable test_qwen_reshape_fd
+[ 61%] Built target test_qwen_reshape_fd
+[ 62%] Building CXX object CMakeFiles/test_lora_roundtrip.dir/finetune_ops/graph/test_lora_roundtrip.cpp.o
+[ 63%] Linking CXX executable test_repeat_kv_softmax_grad
+[ 64%] Linking CXX executable test_attention_single_layer_backward
+[ 64%] Built target test_repeat_kv_softmax_grad
+[ 65%] Building CXX object CMakeFiles/test_model_registry.dir/finetune_ops/graph/test_model_registry.cpp.o
+[ 65%] Built target test_attention_single_layer_backward
+[ 66%] Building CXX object CMakeFiles/test_auto_model.dir/finetune_ops/graph/test_auto_model.cpp.o
+[ 67%] Linking CXX executable test_lora_linear
+[ 67%] Built target test_lora_linear
+[ 68%] Building CXX object CMakeFiles/test_gpt2_lora_two_step_smoke.dir/finetune_ops/optim/test_gpt2_lora_two_step_smoke.cpp.o
+[ 69%] Linking CXX executable test_model_registry
+[ 69%] Built target test_model_registry
+[ 70%] Building CXX object CMakeFiles/test_gemma_lora_roundtrip.dir/finetune_ops/graph/test_gemma_lora_roundtrip.cpp.o
+[ 71%] Linking CXX executable test_lora_roundtrip
+[ 71%] Built target test_lora_roundtrip
+[ 72%] Building CXX object CMakeFiles/test_memory_efficient_attention_grad.dir/finetune_ops/core/test_memory_efficient_attention_grad.cpp.o
+[ 73%] Linking CXX executable test_auto_model
+[ 74%] Linking CXX executable test_memory_efficient_attention_grad
+[ 74%] Built target test_auto_model
+[ 74%] Built target test_memory_efficient_attention_grad
+[ 75%] Building CXX object CMakeFiles/test_apply_rope_layout.dir/finetune_ops/core/test_apply_rope_layout.cpp.o
+[ 76%] Building CXX object CMakeFiles/test_autograd_leaf_accum.dir/finetune_ops/core/test_autograd_leaf_accum.cpp.o
+[ 77%] Linking CXX executable test_gpt2_lora_two_step_smoke
+[ 77%] Built target test_gpt2_lora_two_step_smoke
+[ 78%] Building CXX object CMakeFiles/test_dtype_mixed_precision.dir/finetune_ops/core/test_dtype_mixed_precision.cpp.o
+[ 79%] Linking CXX executable test_gemma_lora_roundtrip
+[ 80%] Linking CXX executable test_apply_rope_layout
+[ 81%] Linking CXX executable test_autograd_leaf_accum
+[ 81%] Built target test_apply_rope_layout
+[ 82%] Building CXX object CMakeFiles/test_tensor_slice.dir/finetune_ops/core/test_tensor_slice.cpp.o
+[ 82%] Built target test_gemma_lora_roundtrip
+[ 82%] Built target test_autograd_leaf_accum
+[ 83%] Building CXX object CMakeFiles/test_concat.dir/finetune_ops/core/test_concat.cpp.o
+[ 84%] Building CXX object CMakeFiles/test_selected_token_lm_loss.dir/finetune_ops/core/test_selected_token_lm_loss.cpp.o
+[ 85%] Linking CXX executable test_tensor_slice
+[ 85%] Built target test_tensor_slice
+[ 86%] Building CXX object CMakeFiles/test_softmax_double_accumulation.dir/finetune_ops/core/test_softmax_double_accumulation.cpp.o
+[ 87%] Linking CXX executable test_selected_token_lm_loss
+[ 88%] Linking CXX executable test_concat
+[ 88%] Built target test_selected_token_lm_loss
+[ 88%] Built target test_concat
+[ 89%] Building CXX object CMakeFiles/test_tokenizer_factory.dir/finetune_ops/core/test_tokenizer_factory.cpp.o
+[ 90%] Building CXX object CMakeFiles/test_tokenizer_hf_golden.dir/finetune_ops/core/test_tokenizer_hf_golden.cpp.o
+[ 91%] Linking CXX executable test_dtype_mixed_precision
+[ 92%] Linking CXX executable test_softmax_double_accumulation
+[ 92%] Built target test_dtype_mixed_precision
+[ 93%] Building CXX object CMakeFiles/test_jsonl_mask_alignment.dir/finetune_ops/data/test_jsonl_mask_alignment.cpp.o
+[ 93%] Built target test_softmax_double_accumulation
+[ 94%] Building CXX object CMakeFiles/test_gemma_config.dir/finetune_ops/graph/test_gemma_config.cpp.o
+[ 95%] Linking CXX executable test_tokenizer_factory
+[ 95%] Built target test_tokenizer_factory
+[ 96%] Building CXX object CMakeFiles/test_gemma_forward.dir/finetune_ops/graph/test_gemma_forward.cpp.o
+[ 97%] Linking CXX executable test_tokenizer_hf_golden
+[ 97%] Built target test_tokenizer_hf_golden
+[ 98%] Linking CXX executable test_jsonl_mask_alignment
+[ 98%] Built target test_jsonl_mask_alignment
+[ 99%] Linking CXX executable test_gemma_config
+[ 99%] Built target test_gemma_config
+[100%] Linking CXX executable test_gemma_forward
+[100%] Built target test_gemma_forward
+Test project <REPO_ROOT>/fresh_clone_verify/operator/build_tests
+      Start  1: StreamingAttentionParity
+ 1/30 Test  #1: StreamingAttentionParity .........   Passed    0.01 sec
+      Start  2: activation_checkpoint
+ 2/30 Test  #2: activation_checkpoint ............   Passed    0.01 sec
+      Start  3: parameter_offload
+ 3/30 Test  #3: parameter_offload ................   Passed    0.01 sec
+      Start  4: model_memory_optimizations
+ 4/30 Test  #4: model_memory_optimizations .......   Passed    0.21 sec
+      Start  5: PowerMonitor
+ 5/30 Test  #5: PowerMonitor .....................   Passed    0.00 sec
+      Start  6: TensorIteration
+ 6/30 Test  #6: TensorIteration ..................   Passed    0.01 sec
+      Start  7: QwenHead
+ 7/30 Test  #7: QwenHead .........................   Passed    0.01 sec
+      Start  8: ReshapeAutograd
+ 8/30 Test  #8: ReshapeAutograd ..................   Passed    0.00 sec
+      Start  9: QwenReshapeFiniteDifference
+ 9/30 Test  #9: QwenReshapeFiniteDifference ......   Passed    0.26 sec
+      Start 10: QKTSoftmaxGrad
+10/30 Test #10: QKTSoftmaxGrad ...................   Passed    0.01 sec
+      Start 11: RMSNormUnit
+11/30 Test #11: RMSNormUnit ......................   Passed    0.01 sec
+      Start 12: RepeatKVSoftmaxGrad
+12/30 Test #12: RepeatKVSoftmaxGrad ..............   Passed    0.01 sec
+      Start 13: AttentionSingleLayerBackward
+13/30 Test #13: AttentionSingleLayerBackward .....   Passed   10.38 sec
+      Start 14: LoRALinearUnit
+14/30 Test #14: LoRALinearUnit ...................   Passed    0.00 sec
+      Start 15: LoRARoundTrip
+15/30 Test #15: LoRARoundTrip ....................   Passed    0.01 sec
+      Start 16: ModelRegistry
+16/30 Test #16: ModelRegistry ....................   Passed    0.01 sec
+      Start 17: AutoModel
+17/30 Test #17: AutoModel ........................   Passed    0.01 sec
+      Start 18: GPT2LoRATwoStepSmoke
+18/30 Test #18: GPT2LoRATwoStepSmoke .............   Passed    0.01 sec
+      Start 19: GemmaLoRARoundTrip
+19/30 Test #19: GemmaLoRARoundTrip ...............   Passed    0.01 sec
+      Start 20: MemoryEfficientAttentionGrad
+20/30 Test #20: MemoryEfficientAttentionGrad .....   Passed    0.00 sec
+      Start 21: ApplyRoPELayout
+21/30 Test #21: ApplyRoPELayout ..................   Passed    0.00 sec
+      Start 22: AutogradLeafAccum
+22/30 Test #22: AutogradLeafAccum ................   Passed    0.00 sec
+      Start 23: DTypeMixedPrecision
+23/30 Test #23: DTypeMixedPrecision ..............   Passed    0.01 sec
+      Start 24: TensorSlice
+24/30 Test #24: TensorSlice ......................   Passed    0.00 sec
+      Start 25: Concat
+25/30 Test #25: Concat ...........................   Passed    0.00 sec
+      Start 26: SelectedTokenLMLoss
+26/30 Test #26: SelectedTokenLMLoss ..............   Passed    0.01 sec
+      Start 27: SoftmaxDoubleAccumulation
+27/30 Test #27: SoftmaxDoubleAccumulation ........   Passed    0.20 sec
+      Start 28: TokenizerFactory
+28/30 Test #28: TokenizerFactory .................   Passed    0.01 sec
+      Start 29: TokenizerHFGolden
+29/30 Test #29: TokenizerHFGolden ................   Passed    0.01 sec
+      Start 30: JsonlMaskAlignment
+30/30 Test #30: JsonlMaskAlignment ...............   Passed    0.01 sec
+
+100% tests passed, 0 tests failed out of 30
+
+Total Test time (real) =  11.30 sec
+Option A exit=0
+
+=== 3. Test projector README Sec 3.1 Option B: -DUSE_BLAS=ON w/ custom OpenBLAS + ctest ===
+-- The CXX compiler identification is GNU 16.2.1
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- New autograd engine enabled (topological order)
+-- 🚀 BLAS enabled
+-- GPT-2 forward debug print: OFF
+-- Found BLAS: <HOME>/openblas_install/lib/libopenblas.so
+-- ✅ Linked BLAS: <HOME>/openblas_install/lib/libopenblas.so
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- ✅ Test targets enabled
+-- 
+-- ============================================
+-- Operators configuration summary v2.0.0
+-- ============================================
+-- C++ standard: 17
+-- Stable core:
+--   - Autograd engine: ON
+--   - BLAS acceleration: ON
+--   - Arena allocator: OFF
+-- Developer tools:
+--   - Build tests: ON
+--   - Profiling: OFF
+-- ============================================
+-- 
+-- Configuring done (1.3s)
+-- Generating done (0.9s)
+-- Build files have been written to: <REPO_ROOT>/fresh_clone_verify/operator/build_tests_blas
+[  3%] Building CXX object CMakeFiles/operators.dir/finetune_ops/core/tensor.cpp.o
+[  3%] Building CXX object CMakeFiles/operators.dir/finetune_ops/core/autograd_engine.cpp.o
+[  4%] Building CXX object CMakeFiles/operators.dir/finetune_ops/core/ops.cpp.o
+[  4%] Building CXX object CMakeFiles/operators.dir/finetune_ops/energy/power_monitor.cpp.o
+<REPO_ROOT>/fresh_clone_verify/operator/finetune_ops/core/tensor.cpp: In copy constructor ‘ops::Tensor::Tensor(const ops::Tensor&)’:
+<REPO_ROOT>/fresh_clone_verify/operator/finetune_ops/core/tensor.cpp:116:1: warning: base class ‘class std::enable_shared_from_this<ops::Tensor>’ should be explicitly initialized in the copy constructor [-Wextra]
+  116 | Tensor::Tensor(const Tensor& other)
+      | ^~~~~~
+<REPO_ROOT>/fresh_clone_verify/operator/finetune_ops/core/ops.cpp:87:10: warning: ‘void ops::{anonymous}::matmul_fallback_nt(const float*, const float*, float*, int64_t, int64_t, int64_t)’ defined but not used [-Wunused-function]
+   87 |     void matmul_fallback_nt(const float* A, const float* B, float* C,
+      |          ^~~~~~~~~~~~~~~~~~
+<REPO_ROOT>/fresh_clone_verify/operator/finetune_ops/core/ops.cpp:62:10: warning: ‘void ops::{anonymous}::matmul_fallback_nn(const float*, const float*, float*, int64_t, int64_t, int64_t)’ defined but not used [-Wunused-function]
+   62 |     void matmul_fallback_nn(const float* A, const float* B, float* C,
+      |          ^~~~~~~~~~~~~~~~~~
+[  5%] Building CXX object CMakeFiles/operators.dir/finetune_ops/core/backward_functions.cpp.o
+In file included from /usr/include/c++/16/x86_64-redhat-linux/bits/c++allocator.h:33,
+                 from /usr/include/c++/16/bits/allocator.h:46,
+                 from /usr/include/c++/16/string:46,
+                 from <REPO_ROOT>/fresh_clone_verify/operator/finetune_ops/core/dtype.h:5,
+                 from <REPO_ROOT>/fresh_clone_verify/operator/finetune_ops/core/tensor.h:13,
+                 from <REPO_ROOT>/fresh_clone_verify/operator/finetune_ops/core/tensor.cpp:10:
+In member function ‘void std::__new_allocator<_Tp>::construct(_Up*, _Args&& ...) [with _Up = long int; _Args = {long int}; _Tp = long int]’,
+    inlined from ‘static void std::allocator_traits<std::allocator<_CharT> >::construct(allocator_type&, _Up*, _Args&& ...) [with _Up = long int; _Args = {long int}; _Tp = long int]’ at /usr/include/c++/16/bits/alloc_traits.h:714:17,
+    inlined from ‘void std::vector<_Tp, _Alloc>::_M_insert_aux(iterator, _Arg&&) [with _Arg = long int; _Tp = long int; _Alloc = std::allocator<long int>]’ at /usr/include/c++/16/bits/vector.tcc:434:31,
+    inlined from ‘std::vector<_Tp, _Alloc>::iterator std::vector<_Tp, _Alloc>::_M_insert_rval(const_iterator, value_type&&) [with _Tp = long int; _Alloc = std::allocator<long int>]’ at /usr/include/c++/16/bits/vector.tcc:381:17,
+    inlined from ‘std::vector<_Tp, _Alloc>::iterator std::vector<_Tp, _Alloc>::insert(const_iterator, value_type&&) [with _Tp = long int; _Alloc = std::allocator<long int>]’ at /usr/include/c++/16/bits/stl_vector.h:1519:30,
+    inlined from ‘ops::TensorPtr ops::Tensor::unsqueeze(int) const’ at <REPO_ROOT>/fresh_clone_verify/operator/finetune_ops/core/tensor.cpp:387:21:
+/usr/include/c++/16/bits/new_allocator.h:203:11: warning: array subscript -1 is outside array bounds of ‘long int [1152921504606846975]’ [-Warray-bounds=]
+  203 |         { ::new((void *)__p) _Up(std::forward<_Args>(__args)...); }
+      |           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In member function ‘_Tp* std::__new_allocator<_Tp>::allocate(size_type, const void*) [with _Tp = long int]’,
+    inlined from ‘static _Tp* std::allocator_traits<std::allocator<_CharT> >::allocate(allocator_type&, size_type) [with _Tp = long int]’ at /usr/include/c++/16/bits/alloc_traits.h:638:28,
+    inlined from ‘std::_Vector_base<_Tp, _Alloc>::pointer std::_Vector_base<_Tp, _Alloc>::_M_allocate(std::size_t) [with _Tp = long int; _Alloc = std::allocator<long int>]’ at /usr/include/c++/16/bits/stl_vector.h:389:33,
+    inlined from ‘void std::_Vector_base<_Tp, _Alloc>::_M_create_storage(std::size_t) [with _Tp = long int; _Alloc = std::allocator<long int>]’ at /usr/include/c++/16/bits/stl_vector.h:407:44,
+    inlined from ‘std::_Vector_base<_Tp, _Alloc>::_Vector_base(std::size_t, const allocator_type&) [with _Tp = long int; _Alloc = std::allocator<long int>]’ at /usr/include/c++/16/bits/stl_vector.h:341:26,
+    inlined from ‘std::vector<_Tp, _Alloc>::vector(const std::vector<_Tp, _Alloc>&) [with _Tp = long int; _Alloc = std::allocator<long int>]’ at /usr/include/c++/16/bits/stl_vector.h:623:61,
+    inlined from ‘ops::TensorPtr ops::Tensor::unsqueeze(int) const’ at <REPO_ROOT>/fresh_clone_verify/operator/finetune_ops/core/tensor.cpp:386:22:
+/usr/include/c++/16/bits/new_allocator.h:162:75: note: at offset -8 into object of size [8, 9223372036854775800] allocated by ‘operator new’
+  162 |           return static_cast<_Tp*>(_GLIBCXX_OPERATOR_NEW(__n * sizeof(_Tp)));
+      |                                                                           ^
+[  6%] Building CXX object CMakeFiles/operators.dir/finetune_ops/core/quant_io.cpp.o
+[  7%] Building CXX object CMakeFiles/operators.dir/finetune_ops/core/logger.cpp.o
+[  8%] Building CXX object CMakeFiles/operators.dir/finetune_ops/core/memory_manager.cpp.o
+[  9%] Building CXX object CMakeFiles/operators.dir/finetune_ops/core/step_arena.cpp.o
+[ 10%] Building CXX object CMakeFiles/operators.dir/finetune_ops/core/utils.cpp.o
+[ 11%] Building CXX object CMakeFiles/operators.dir/finetune_ops/core/lm_loss.cpp.o
+[ 12%] Building CXX object CMakeFiles/operators.dir/finetune_ops/core/memory_efficient_attention.cpp.o
+[ 13%] Building CXX object CMakeFiles/operators.dir/finetune_ops/core/checkpoint.cpp.o
+[ 14%] Building CXX object CMakeFiles/operators.dir/finetune_ops/memory/parameter_sharder.cpp.o
+[ 15%] Building CXX object CMakeFiles/operators.dir/finetune_ops/core/performance_monitor.cpp.o
+[ 16%] Building CXX object CMakeFiles/operators.dir/finetune_ops/core/tokenizer.cpp.o
+[ 17%] Building CXX object CMakeFiles/operators.dir/finetune_ops/core/tokenizer_bpe.cpp.o
+[ 18%] Building CXX object CMakeFiles/operators.dir/finetune_ops/graph/gemma_model.cpp.o
+[ 19%] Building CXX object CMakeFiles/operators.dir/finetune_ops/graph/gemma_lora_injector.cpp.o
+[ 20%] Building CXX object CMakeFiles/operators.dir/finetune_ops/core/tokenizer_gemma.cpp.o
+[ 21%] Building CXX object CMakeFiles/operators.dir/finetune_ops/graph/safetensors_loader.cpp.o
+[ 22%] Building CXX object CMakeFiles/operators.dir/finetune_ops/graph/gpt2_model.cpp.o
+[ 23%] Building CXX object CMakeFiles/operators.dir/finetune_ops/graph/lora_injector.cpp.o
+[ 24%] Building CXX object CMakeFiles/operators.dir/finetune_ops/graph/model_registry.cpp.o
+[ 25%] Building CXX object CMakeFiles/operators.dir/finetune_ops/graph/auto_model.cpp.o
+[ 26%] Building CXX object CMakeFiles/operators.dir/finetune_ops/graph/qwen_model.cpp.o
+[ 27%] Building CXX object CMakeFiles/operators.dir/finetune_ops/data/mmlu_dataset.cpp.o
+[ 28%] Building CXX object CMakeFiles/operators.dir/finetune_ops/data/wikitext2_dataset.cpp.o
+[ 29%] Building CXX object CMakeFiles/operators.dir/finetune_ops/nn/lora_linear.cpp.o
+<REPO_ROOT>/fresh_clone_verify/operator/finetune_ops/nn/lora_linear.cpp: In member function ‘ops::TensorPtr ops::LoRALinear::forward(const ops::TensorPtr&) const’:
+<REPO_ROOT>/fresh_clone_verify/operator/finetune_ops/nn/lora_linear.cpp:518:60: warning: variable ‘p_alloc_ms’ set but not used [-Wunused-but-set-variable=]
+  518 |         static double p_quant_ms = 0.0, p_kernel_ms = 0.0, p_alloc_ms = 0.0;
+      |                                                            ^~~~~~~~~~
+[ 30%] Building CXX object CMakeFiles/operators.dir/finetune_ops/optim/optimizer.cpp.o
+[ 31%] Building CXX object CMakeFiles/operators.dir/finetune_ops/optim/adam.cpp.o
+[ 32%] Building CXX object CMakeFiles/operators.dir/finetune_ops/optim/trainer.cpp.o
+[ 33%] Building CXX object CMakeFiles/operators.dir/finetune_ops/optim/auto_trainer.cpp.o
+[ 34%] Building CXX object CMakeFiles/operators.dir/finetune_ops/graph/lora_saver.cpp.o
+[ 35%] Building CXX object CMakeFiles/operators.dir/finetune_ops/optim/gemma_trainer.cpp.o
+[ 36%] Linking CXX static library lib/liboperators.a
+[ 36%] Built target operators
+[ 37%] Building CXX object CMakeFiles/test_streaming_attention.dir/finetune_ops/core/test_streaming_attention.cpp.o
+[ 38%] Building CXX object CMakeFiles/test_activation_checkpoint.dir/finetune_ops/core/test_activation_checkpoint.cpp.o
+[ 39%] Building CXX object CMakeFiles/test_parameter_offload.dir/finetune_ops/core/test_parameter_offload.cpp.o
+[ 40%] Building CXX object CMakeFiles/test_model_memory_optimizations.dir/finetune_ops/core/test_model_memory_optimizations.cpp.o
+[ 41%] Linking CXX executable test_parameter_offload
+[ 41%] Built target test_parameter_offload
+[ 42%] Building CXX object CMakeFiles/test_power_monitor.dir/finetune_ops/energy/test_power_monitor.cpp.o
+[ 43%] Linking CXX executable test_streaming_attention
+[ 43%] Built target test_streaming_attention
+[ 44%] Building CXX object CMakeFiles/test_tensor_iteration.dir/finetune_ops/optim/test_tensor_iteration.cpp.o
+[ 45%] Linking CXX executable test_activation_checkpoint
+[ 45%] Built target test_activation_checkpoint
+[ 46%] Building CXX object CMakeFiles/test_qwen_head.dir/finetune_ops/optim/test_qwen_head.cpp.o
+[ 47%] Linking CXX executable test_power_monitor
+[ 48%] Linking CXX executable test_qwen_head
+[ 48%] Built target test_power_monitor
+[ 49%] Building CXX object CMakeFiles/test_reshape_autograd.dir/finetune_ops/core/test_reshape_autograd.cpp.o
+[ 50%] Linking CXX executable test_model_memory_optimizations
+[ 51%] Linking CXX executable test_tensor_iteration
+[ 51%] Built target test_qwen_head
+[ 52%] Building CXX object CMakeFiles/test_qwen_reshape_fd.dir/finetune_ops/graph/test_qwen_reshape_fd.cpp.o
+[ 52%] Built target test_tensor_iteration
+[ 53%] Building CXX object CMakeFiles/test_qkt_softmax_grad.dir/finetune_ops/optim/test_qkt_softmax_grad.cpp.o
+[ 53%] Built target test_model_memory_optimizations
+[ 54%] Building CXX object CMakeFiles/test_rmsnorm_unit.dir/finetune_ops/optim/test_rmsnorm_unit.cpp.o
+[ 55%] Linking CXX executable test_reshape_autograd
+[ 56%] Linking CXX executable test_qkt_softmax_grad
+[ 56%] Built target test_reshape_autograd
+[ 56%] Built target test_qkt_softmax_grad
+[ 57%] Building CXX object CMakeFiles/test_repeat_kv_softmax_grad.dir/finetune_ops/optim/test_repeat_kv_softmax_grad.cpp.o
+[ 58%] Building CXX object CMakeFiles/test_attention_single_layer_backward.dir/finetune_ops/optim/test_attention_single_layer_backward.cpp.o
+[ 59%] Linking CXX executable test_rmsnorm_unit
+[ 59%] Built target test_rmsnorm_unit
+[ 60%] Building CXX object CMakeFiles/test_lora_linear.dir/finetune_ops/nn/test_lora_linear.cpp.o
+[ 61%] Linking CXX executable test_qwen_reshape_fd
+[ 61%] Built target test_qwen_reshape_fd
+[ 62%] Building CXX object CMakeFiles/test_lora_roundtrip.dir/finetune_ops/graph/test_lora_roundtrip.cpp.o
+[ 63%] Linking CXX executable test_attention_single_layer_backward
+[ 64%] Linking CXX executable test_repeat_kv_softmax_grad
+[ 65%] Linking CXX executable test_lora_linear
+[ 65%] Built target test_attention_single_layer_backward
+[ 65%] Built target test_repeat_kv_softmax_grad
+[ 66%] Building CXX object CMakeFiles/test_model_registry.dir/finetune_ops/graph/test_model_registry.cpp.o
+[ 67%] Building CXX object CMakeFiles/test_auto_model.dir/finetune_ops/graph/test_auto_model.cpp.o
+[ 67%] Built target test_lora_linear
+[ 68%] Building CXX object CMakeFiles/test_gpt2_lora_two_step_smoke.dir/finetune_ops/optim/test_gpt2_lora_two_step_smoke.cpp.o
+[ 69%] Linking CXX executable test_lora_roundtrip
+[ 69%] Built target test_lora_roundtrip
+[ 70%] Building CXX object CMakeFiles/test_gemma_lora_roundtrip.dir/finetune_ops/graph/test_gemma_lora_roundtrip.cpp.o
+[ 71%] Linking CXX executable test_model_registry
+[ 71%] Built target test_model_registry
+[ 72%] Building CXX object CMakeFiles/test_memory_efficient_attention_grad.dir/finetune_ops/core/test_memory_efficient_attention_grad.cpp.o
+[ 73%] Linking CXX executable test_memory_efficient_attention_grad
+[ 74%] Linking CXX executable test_gpt2_lora_two_step_smoke
+[ 74%] Built target test_memory_efficient_attention_grad
+[ 75%] Building CXX object CMakeFiles/test_apply_rope_layout.dir/finetune_ops/core/test_apply_rope_layout.cpp.o
+[ 76%] Linking CXX executable test_auto_model
+[ 76%] Built target test_gpt2_lora_two_step_smoke
+[ 77%] Building CXX object CMakeFiles/test_autograd_leaf_accum.dir/finetune_ops/core/test_autograd_leaf_accum.cpp.o
+[ 77%] Built target test_auto_model
+[ 78%] Building CXX object CMakeFiles/test_dtype_mixed_precision.dir/finetune_ops/core/test_dtype_mixed_precision.cpp.o
+[ 79%] Linking CXX executable test_gemma_lora_roundtrip
+[ 80%] Linking CXX executable test_apply_rope_layout
+[ 81%] Linking CXX executable test_autograd_leaf_accum
+[ 81%] Built target test_apply_rope_layout
+[ 82%] Building CXX object CMakeFiles/test_tensor_slice.dir/finetune_ops/core/test_tensor_slice.cpp.o
+[ 82%] Built target test_gemma_lora_roundtrip
+[ 83%] Building CXX object CMakeFiles/test_concat.dir/finetune_ops/core/test_concat.cpp.o
+[ 83%] Built target test_autograd_leaf_accum
+[ 84%] Building CXX object CMakeFiles/test_selected_token_lm_loss.dir/finetune_ops/core/test_selected_token_lm_loss.cpp.o
+[ 85%] Linking CXX executable test_tensor_slice
+[ 85%] Built target test_tensor_slice
+[ 86%] Linking CXX executable test_concat
+[ 87%] Building CXX object CMakeFiles/test_softmax_double_accumulation.dir/finetune_ops/core/test_softmax_double_accumulation.cpp.o
+[ 87%] Built target test_concat
+[ 88%] Linking CXX executable test_selected_token_lm_loss
+[ 89%] Building CXX object CMakeFiles/test_tokenizer_factory.dir/finetune_ops/core/test_tokenizer_factory.cpp.o
+[ 89%] Built target test_selected_token_lm_loss
+[ 90%] Building CXX object CMakeFiles/test_tokenizer_hf_golden.dir/finetune_ops/core/test_tokenizer_hf_golden.cpp.o
+[ 91%] Linking CXX executable test_dtype_mixed_precision
+[ 91%] Built target test_dtype_mixed_precision
+[ 92%] Building CXX object CMakeFiles/test_jsonl_mask_alignment.dir/finetune_ops/data/test_jsonl_mask_alignment.cpp.o
+[ 93%] Linking CXX executable test_softmax_double_accumulation
+[ 93%] Built target test_softmax_double_accumulation
+[ 94%] Building CXX object CMakeFiles/test_gemma_config.dir/finetune_ops/graph/test_gemma_config.cpp.o
+[ 95%] Linking CXX executable test_tokenizer_factory
+[ 95%] Built target test_tokenizer_factory
+[ 96%] Building CXX object CMakeFiles/test_gemma_forward.dir/finetune_ops/graph/test_gemma_forward.cpp.o
+[ 97%] Linking CXX executable test_tokenizer_hf_golden
+[ 97%] Built target test_tokenizer_hf_golden
+[ 98%] Linking CXX executable test_jsonl_mask_alignment
+[ 98%] Built target test_jsonl_mask_alignment
+[ 99%] Linking CXX executable test_gemma_config
+[ 99%] Built target test_gemma_config
+[100%] Linking CXX executable test_gemma_forward
+[100%] Built target test_gemma_forward
+Test project <REPO_ROOT>/fresh_clone_verify/operator/build_tests_blas
+      Start  1: StreamingAttentionParity
+ 1/30 Test  #1: StreamingAttentionParity .........   Passed    0.01 sec
+      Start  2: activation_checkpoint
+ 2/30 Test  #2: activation_checkpoint ............   Passed    0.01 sec
+      Start  3: parameter_offload
+ 3/30 Test  #3: parameter_offload ................   Passed    0.01 sec
+      Start  4: model_memory_optimizations
+ 4/30 Test  #4: model_memory_optimizations .......   Passed    0.16 sec
+      Start  5: PowerMonitor
+ 5/30 Test  #5: PowerMonitor .....................   Passed    0.01 sec
+      Start  6: TensorIteration
+ 6/30 Test  #6: TensorIteration ..................   Passed    0.02 sec
+      Start  7: QwenHead
+ 7/30 Test  #7: QwenHead .........................   Passed    0.01 sec
+      Start  8: ReshapeAutograd
+ 8/30 Test  #8: ReshapeAutograd ..................   Passed    0.01 sec
+      Start  9: QwenReshapeFiniteDifference
+ 9/30 Test  #9: QwenReshapeFiniteDifference ......   Passed    0.24 sec
+      Start 10: QKTSoftmaxGrad
+10/30 Test #10: QKTSoftmaxGrad ...................   Passed    0.01 sec
+      Start 11: RMSNormUnit
+11/30 Test #11: RMSNormUnit ......................   Passed    0.01 sec
+      Start 12: RepeatKVSoftmaxGrad
+12/30 Test #12: RepeatKVSoftmaxGrad ..............   Passed    0.01 sec
+      Start 13: AttentionSingleLayerBackward
+13/30 Test #13: AttentionSingleLayerBackward .....   Passed   10.43 sec
+      Start 14: LoRALinearUnit
+14/30 Test #14: LoRALinearUnit ...................   Passed    0.01 sec
+      Start 15: LoRARoundTrip
+15/30 Test #15: LoRARoundTrip ....................   Passed    0.01 sec
+      Start 16: ModelRegistry
+16/30 Test #16: ModelRegistry ....................   Passed    0.01 sec
+      Start 17: AutoModel
+17/30 Test #17: AutoModel ........................   Passed    0.01 sec
+      Start 18: GPT2LoRATwoStepSmoke
+18/30 Test #18: GPT2LoRATwoStepSmoke .............   Passed    0.01 sec
+      Start 19: GemmaLoRARoundTrip
+19/30 Test #19: GemmaLoRARoundTrip ...............   Passed    0.01 sec
+      Start 20: MemoryEfficientAttentionGrad
+20/30 Test #20: MemoryEfficientAttentionGrad .....   Passed    0.01 sec
+      Start 21: ApplyRoPELayout
+21/30 Test #21: ApplyRoPELayout ..................   Passed    0.00 sec
+      Start 22: AutogradLeafAccum
+22/30 Test #22: AutogradLeafAccum ................   Passed    0.01 sec
+      Start 23: DTypeMixedPrecision
+23/30 Test #23: DTypeMixedPrecision ..............   Passed    0.01 sec
+      Start 24: TensorSlice
+24/30 Test #24: TensorSlice ......................   Passed    0.01 sec
+      Start 25: Concat
+25/30 Test #25: Concat ...........................   Passed    0.01 sec
+      Start 26: SelectedTokenLMLoss
+26/30 Test #26: SelectedTokenLMLoss ..............   Passed    0.01 sec
+      Start 27: SoftmaxDoubleAccumulation
+27/30 Test #27: SoftmaxDoubleAccumulation ........   Passed    0.22 sec
+      Start 28: TokenizerFactory
+28/30 Test #28: TokenizerFactory .................   Passed    0.01 sec
+      Start 29: TokenizerHFGolden
+29/30 Test #29: TokenizerHFGolden ................   Passed    0.00 sec
+      Start 30: JsonlMaskAlignment
+30/30 Test #30: JsonlMaskAlignment ...............   Passed    0.00 sec
+
+100% tests passed, 0 tests failed out of 30
+
+Total Test time (real) =  11.30 sec
+Option B exit=0
+
+=== 4. Test projector README Sec 3.2: build parity_5step_runner ===
+-- The CXX compiler identification is GNU 16.2.1
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- New autograd engine enabled (topological order)
+-- 🚀 BLAS enabled
+-- GPT-2 forward debug print: OFF
+-- Found BLAS: <HOME>/openblas_install/lib/libopenblas.so
+-- ✅ Linked BLAS: <HOME>/openblas_install/lib/libopenblas.so
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- 
+-- ============================================
+-- Operators configuration summary v2.0.0
+-- ============================================
+-- C++ standard: 17
+-- Stable core:
+--   - Autograd engine: ON
+--   - BLAS acceleration: ON
+--   - Arena allocator: OFF
+-- Developer tools:
+--   - Build tests: OFF
+--   - Profiling: OFF
+-- ============================================
+-- 
+-- Configuring done (1.2s)
+-- Generating done (0.2s)
+-- Build files have been written to: <REPO_ROOT>/fresh_clone_verify/examples/qwen_multimodal_projector/build
+[  2%] Building CXX object operators_build/CMakeFiles/operators.dir/finetune_ops/core/ops.cpp.o
+[  5%] Building CXX object operators_build/CMakeFiles/operators.dir/finetune_ops/core/tensor.cpp.o
+[ 10%] Building CXX object operators_build/CMakeFiles/operators.dir/finetune_ops/energy/power_monitor.cpp.o
+[ 10%] Building CXX object operators_build/CMakeFiles/operators.dir/finetune_ops/core/autograd_engine.cpp.o
+[ 13%] Building CXX object operators_build/CMakeFiles/operators.dir/finetune_ops/core/backward_functions.cpp.o
+<REPO_ROOT>/fresh_clone_verify/operator/finetune_ops/core/tensor.cpp: In copy constructor ‘ops::Tensor::Tensor(const ops::Tensor&)’:
+<REPO_ROOT>/fresh_clone_verify/operator/finetune_ops/core/tensor.cpp:116:1: warning: base class ‘class std::enable_shared_from_this<ops::Tensor>’ should be explicitly initialized in the copy constructor [-Wextra]
+  116 | Tensor::Tensor(const Tensor& other)
+      | ^~~~~~
+<REPO_ROOT>/fresh_clone_verify/operator/finetune_ops/core/ops.cpp:87:10: warning: ‘void ops::{anonymous}::matmul_fallback_nt(const float*, const float*, float*, int64_t, int64_t, int64_t)’ defined but not used [-Wunused-function]
+   87 |     void matmul_fallback_nt(const float* A, const float* B, float* C,
+      |          ^~~~~~~~~~~~~~~~~~
+<REPO_ROOT>/fresh_clone_verify/operator/finetune_ops/core/ops.cpp:62:10: warning: ‘void ops::{anonymous}::matmul_fallback_nn(const float*, const float*, float*, int64_t, int64_t, int64_t)’ defined but not used [-Wunused-function]
+   62 |     void matmul_fallback_nn(const float* A, const float* B, float* C,
+      |          ^~~~~~~~~~~~~~~~~~
+In file included from /usr/include/c++/16/x86_64-redhat-linux/bits/c++allocator.h:33,
+                 from /usr/include/c++/16/bits/allocator.h:46,
+                 from /usr/include/c++/16/string:46,
+                 from <REPO_ROOT>/fresh_clone_verify/operator/finetune_ops/core/dtype.h:5,
+                 from <REPO_ROOT>/fresh_clone_verify/operator/finetune_ops/core/tensor.h:13,
+                 from <REPO_ROOT>/fresh_clone_verify/operator/finetune_ops/core/tensor.cpp:10:
+In member function ‘void std::__new_allocator<_Tp>::construct(_Up*, _Args&& ...) [with _Up = long int; _Args = {long int}; _Tp = long int]’,
+    inlined from ‘static void std::allocator_traits<std::allocator<_CharT> >::construct(allocator_type&, _Up*, _Args&& ...) [with _Up = long int; _Args = {long int}; _Tp = long int]’ at /usr/include/c++/16/bits/alloc_traits.h:714:17,
+    inlined from ‘void std::vector<_Tp, _Alloc>::_M_insert_aux(iterator, _Arg&&) [with _Arg = long int; _Tp = long int; _Alloc = std::allocator<long int>]’ at /usr/include/c++/16/bits/vector.tcc:434:31,
+    inlined from ‘std::vector<_Tp, _Alloc>::iterator std::vector<_Tp, _Alloc>::_M_insert_rval(const_iterator, value_type&&) [with _Tp = long int; _Alloc = std::allocator<long int>]’ at /usr/include/c++/16/bits/vector.tcc:381:17,
+    inlined from ‘std::vector<_Tp, _Alloc>::iterator std::vector<_Tp, _Alloc>::insert(const_iterator, value_type&&) [with _Tp = long int; _Alloc = std::allocator<long int>]’ at /usr/include/c++/16/bits/stl_vector.h:1519:30,
+    inlined from ‘ops::TensorPtr ops::Tensor::unsqueeze(int) const’ at <REPO_ROOT>/fresh_clone_verify/operator/finetune_ops/core/tensor.cpp:387:21:
+/usr/include/c++/16/bits/new_allocator.h:203:11: warning: array subscript -1 is outside array bounds of ‘long int [1152921504606846975]’ [-Warray-bounds=]
+  203 |         { ::new((void *)__p) _Up(std::forward<_Args>(__args)...); }
+      |           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+In member function ‘_Tp* std::__new_allocator<_Tp>::allocate(size_type, const void*) [with _Tp = long int]’,
+    inlined from ‘static _Tp* std::allocator_traits<std::allocator<_CharT> >::allocate(allocator_type&, size_type) [with _Tp = long int]’ at /usr/include/c++/16/bits/alloc_traits.h:638:28,
+    inlined from ‘std::_Vector_base<_Tp, _Alloc>::pointer std::_Vector_base<_Tp, _Alloc>::_M_allocate(std::size_t) [with _Tp = long int; _Alloc = std::allocator<long int>]’ at /usr/include/c++/16/bits/stl_vector.h:389:33,
+    inlined from ‘void std::_Vector_base<_Tp, _Alloc>::_M_create_storage(std::size_t) [with _Tp = long int; _Alloc = std::allocator<long int>]’ at /usr/include/c++/16/bits/stl_vector.h:407:44,
+    inlined from ‘std::_Vector_base<_Tp, _Alloc>::_Vector_base(std::size_t, const allocator_type&) [with _Tp = long int; _Alloc = std::allocator<long int>]’ at /usr/include/c++/16/bits/stl_vector.h:341:26,
+    inlined from ‘std::vector<_Tp, _Alloc>::vector(const std::vector<_Tp, _Alloc>&) [with _Tp = long int; _Alloc = std::allocator<long int>]’ at /usr/include/c++/16/bits/stl_vector.h:623:61,
+    inlined from ‘ops::TensorPtr ops::Tensor::unsqueeze(int) const’ at <REPO_ROOT>/fresh_clone_verify/operator/finetune_ops/core/tensor.cpp:386:22:
+/usr/include/c++/16/bits/new_allocator.h:162:75: note: at offset -8 into object of size [8, 9223372036854775800] allocated by ‘operator new’
+  162 |           return static_cast<_Tp*>(_GLIBCXX_OPERATOR_NEW(__n * sizeof(_Tp)));
+      |                                                                           ^
+[ 15%] Building CXX object operators_build/CMakeFiles/operators.dir/finetune_ops/core/quant_io.cpp.o
+[ 18%] Building CXX object operators_build/CMakeFiles/operators.dir/finetune_ops/core/logger.cpp.o
+[ 21%] Building CXX object operators_build/CMakeFiles/operators.dir/finetune_ops/core/memory_manager.cpp.o
+[ 23%] Building CXX object operators_build/CMakeFiles/operators.dir/finetune_ops/core/step_arena.cpp.o
+[ 26%] Building CXX object operators_build/CMakeFiles/operators.dir/finetune_ops/core/utils.cpp.o
+[ 28%] Building CXX object operators_build/CMakeFiles/operators.dir/finetune_ops/core/lm_loss.cpp.o
+[ 31%] Building CXX object operators_build/CMakeFiles/operators.dir/finetune_ops/core/memory_efficient_attention.cpp.o
+[ 34%] Building CXX object operators_build/CMakeFiles/operators.dir/finetune_ops/core/checkpoint.cpp.o
+[ 36%] Building CXX object operators_build/CMakeFiles/operators.dir/finetune_ops/memory/parameter_sharder.cpp.o
+[ 39%] Building CXX object operators_build/CMakeFiles/operators.dir/finetune_ops/core/performance_monitor.cpp.o
+[ 42%] Building CXX object operators_build/CMakeFiles/operators.dir/finetune_ops/core/tokenizer.cpp.o
+[ 44%] Building CXX object operators_build/CMakeFiles/operators.dir/finetune_ops/core/tokenizer_bpe.cpp.o
+[ 47%] Building CXX object operators_build/CMakeFiles/operators.dir/finetune_ops/graph/gemma_model.cpp.o
+[ 50%] Building CXX object operators_build/CMakeFiles/operators.dir/finetune_ops/graph/gemma_lora_injector.cpp.o
+[ 52%] Building CXX object operators_build/CMakeFiles/operators.dir/finetune_ops/core/tokenizer_gemma.cpp.o
+[ 55%] Building CXX object operators_build/CMakeFiles/operators.dir/finetune_ops/graph/safetensors_loader.cpp.o
+[ 57%] Building CXX object operators_build/CMakeFiles/operators.dir/finetune_ops/graph/gpt2_model.cpp.o
+[ 60%] Building CXX object operators_build/CMakeFiles/operators.dir/finetune_ops/graph/lora_injector.cpp.o
+[ 63%] Building CXX object operators_build/CMakeFiles/operators.dir/finetune_ops/graph/model_registry.cpp.o
+[ 65%] Building CXX object operators_build/CMakeFiles/operators.dir/finetune_ops/graph/auto_model.cpp.o
+[ 68%] Building CXX object operators_build/CMakeFiles/operators.dir/finetune_ops/graph/qwen_model.cpp.o
+[ 71%] Building CXX object operators_build/CMakeFiles/operators.dir/finetune_ops/data/mmlu_dataset.cpp.o
+[ 73%] Building CXX object operators_build/CMakeFiles/operators.dir/finetune_ops/data/wikitext2_dataset.cpp.o
+[ 76%] Building CXX object operators_build/CMakeFiles/operators.dir/finetune_ops/nn/lora_linear.cpp.o
+[ 78%] Building CXX object operators_build/CMakeFiles/operators.dir/finetune_ops/optim/optimizer.cpp.o
+<REPO_ROOT>/fresh_clone_verify/operator/finetune_ops/nn/lora_linear.cpp: In member function ‘ops::TensorPtr ops::LoRALinear::forward(const ops::TensorPtr&) const’:
+<REPO_ROOT>/fresh_clone_verify/operator/finetune_ops/nn/lora_linear.cpp:518:60: warning: variable ‘p_alloc_ms’ set but not used [-Wunused-but-set-variable=]
+  518 |         static double p_quant_ms = 0.0, p_kernel_ms = 0.0, p_alloc_ms = 0.0;
+      |                                                            ^~~~~~~~~~
+[ 81%] Building CXX object operators_build/CMakeFiles/operators.dir/finetune_ops/optim/adam.cpp.o
+[ 84%] Building CXX object operators_build/CMakeFiles/operators.dir/finetune_ops/optim/trainer.cpp.o
+[ 86%] Building CXX object operators_build/CMakeFiles/operators.dir/finetune_ops/optim/auto_trainer.cpp.o
+[ 89%] Building CXX object operators_build/CMakeFiles/operators.dir/finetune_ops/graph/lora_saver.cpp.o
+[ 92%] Building CXX object operators_build/CMakeFiles/operators.dir/finetune_ops/optim/gemma_trainer.cpp.o
+[ 94%] Linking CXX static library ../lib/liboperators.a
+[ 94%] Built target operators
+[ 97%] Building CXX object CMakeFiles/parity_5step_runner.dir/parity_5step_runner.cpp.o
+[100%] Linking CXX executable parity_5step_runner
+[100%] Built target parity_5step_runner
+Runner build exit=0
+
+=== 5. Test standalone scripts in fresh clone (without data/models yet) ===
+Saved reports/figures/colab_epoch_val_curve.png
+Saved reports/figures/colab_lora_real_vs_zeroed_control.png
+plot --which colab exit=0
+py_compile exit=0
+colab --help ok
+
+=== 6. Link documented prerequisites (models/, data/multimodal_splits, data/vision_features) & run parity_5step_export.py + C++ parity_5step_runner ===
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Exported ln_w.bin: shape (768,), dtype float32
+Exported ln_b.bin: shape (768,), dtype float32
+Exported W1.bin: shape (896, 768), dtype float32
+Exported b1.bin: shape (896,), dtype float32
+Exported W2.bin: shape (896, 896), dtype float32
+Exported b2.bin: shape (896,), dtype float32
+Exported pos_embed.bin: shape (1, 64, 896), dtype float32
+Exported batch: visual_features (64, 768), input_ids (34,), labels (34,)
+Loading Qwen2.5-0.5B in PyTorch...
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/290 [00:00<01:36,  3.01it/s]
+Loading weights:  42%|████▏     | 122/290 [00:00<00:00, 365.55it/s]
+Loading weights:  67%|██████▋   | 194/290 [00:00<00:00, 289.52it/s]
+Loading weights:  84%|████████▍ | 244/290 [00:00<00:00, 299.39it/s]
+Loading weights:  99%|█████████▉| 287/290 [00:00<00:00, 325.89it/s]
+Loading weights: 100%|██████████| 290/290 [00:00<00:00, 290.15it/s]
+
+Running 5 Training Steps in PyTorch...
+  PyTorch Step 1: Loss = 5.120436
+  PyTorch Step 2: Loss = 4.557662
+  PyTorch Step 3: Loss = 4.565256
+  PyTorch Step 4: Loss = 3.967787
+  PyTorch Step 5: Loss = 3.719689
+PyTorch reference losses saved.
+parity_5step_export.py exit=0
+========================================================================
+  MobileFineTuner: 5-Step Exact Parity Verification (C++ Runner)       
+========================================================================
+  Step 1 Gradients (C++):
+    grad ln_w      : norm=0.077186
+    grad ln_b      : norm=0.085083
+    grad W1        : norm=3.569810
+    grad b1        : norm=0.141704
+    grad W2        : norm=3.791681
+    grad b2        : norm=0.404391
+    grad scale     : norm=4.668470
+    grad pos_embed : norm=11.906768
+  Step 1 Updated Weights (C++):
+    after step1 ln_w      : norm=27.713331
+    after step1 ln_b      : norm=0.027712
+    after step1 W1        : norm=17.302883
+    after step1 b1        : norm=0.620380
+    after step1 W2        : norm=17.300716
+    after step1 b2        : norm=0.562945
+    after step1 scale     : norm=0.014478
+    after step1 pos_embed : norm=3.710175
+    scale value after step1 = 0.014478
+  C++ (FP32) Step 1: Loss = 5.120464 | Time = 18586.7 ms | VmRSS = 2367.4 MB | VmHWM = 3835.0 MB
+  C++ (FP32) Step 2: Loss = 4.557728 | Time = 11486.8 ms | VmRSS = 2367.3 MB | VmHWM = 3835.0 MB
+parity_5step_runner --steps 2 exit=0
+Test project <REPO_ROOT>/fresh_clone_verify/operator/build
+      Start  1: StreamingAttentionParity
+ 1/30 Test  #1: StreamingAttentionParity .........   Passed    0.02 sec
+      Start  2: activation_checkpoint
+ 2/30 Test  #2: activation_checkpoint ............   Passed    0.01 sec
+      Start  3: parameter_offload
+ 3/30 Test  #3: parameter_offload ................   Passed    0.02 sec
+      Start  4: model_memory_optimizations
+ 4/30 Test  #4: model_memory_optimizations .......   Passed    0.28 sec
+      Start  5: PowerMonitor
+ 5/30 Test  #5: PowerMonitor .....................   Passed    0.01 sec
+      Start  6: TensorIteration
+ 6/30 Test  #6: TensorIteration ..................   Passed    0.02 sec
+      Start  7: QwenHead
+ 7/30 Test  #7: QwenHead .........................   Passed    0.01 sec
+      Start  8: ReshapeAutograd
+ 8/30 Test  #8: ReshapeAutograd ..................   Passed    0.01 sec
+      Start  9: QwenReshapeFiniteDifference
+ 9/30 Test  #9: QwenReshapeFiniteDifference ......   Passed    0.28 sec
+      Start 10: QKTSoftmaxGrad
+10/30 Test #10: QKTSoftmaxGrad ...................   Passed    0.01 sec
+      Start 11: RMSNormUnit
+11/30 Test #11: RMSNormUnit ......................   Passed    0.02 sec
+      Start 12: RepeatKVSoftmaxGrad
+12/30 Test #12: RepeatKVSoftmaxGrad ..............   Passed    0.01 sec
+      Start 13: AttentionSingleLayerBackward
+13/30 Test #13: AttentionSingleLayerBackward .....   Passed   11.98 sec
+      Start 14: LoRALinearUnit
+14/30 Test #14: LoRALinearUnit ...................   Passed    0.01 sec
+      Start 15: LoRARoundTrip
+15/30 Test #15: LoRARoundTrip ....................   Passed    0.01 sec
+      Start 16: ModelRegistry
+16/30 Test #16: ModelRegistry ....................   Passed    0.01 sec
+      Start 17: AutoModel
+17/30 Test #17: AutoModel ........................   Passed    0.02 sec
+      Start 18: GPT2LoRATwoStepSmoke
+18/30 Test #18: GPT2LoRATwoStepSmoke .............   Passed    0.01 sec
+      Start 19: GemmaLoRARoundTrip
+19/30 Test #19: GemmaLoRARoundTrip ...............   Passed    0.01 sec
+      Start 20: MemoryEfficientAttentionGrad
+20/30 Test #20: MemoryEfficientAttentionGrad .....   Passed    0.01 sec
+      Start 21: ApplyRoPELayout
+21/30 Test #21: ApplyRoPELayout ..................   Passed    0.00 sec
+      Start 22: AutogradLeafAccum
+22/30 Test #22: AutogradLeafAccum ................   Passed    0.01 sec
+      Start 23: DTypeMixedPrecision
+23/30 Test #23: DTypeMixedPrecision ..............   Passed    0.01 sec
+      Start 24: TensorSlice
+24/30 Test #24: TensorSlice ......................   Passed    0.01 sec
+      Start 25: Concat
+25/30 Test #25: Concat ...........................   Passed    0.01 sec
+      Start 26: SelectedTokenLMLoss
+26/30 Test #26: SelectedTokenLMLoss ..............   Passed    0.01 sec
+      Start 27: SoftmaxDoubleAccumulation
+27/30 Test #27: SoftmaxDoubleAccumulation ........   Passed    0.26 sec
+      Start 28: TokenizerFactory
+28/30 Test #28: TokenizerFactory .................   Passed    0.01 sec
+      Start 29: TokenizerHFGolden
+29/30 Test #29: TokenizerHFGolden ................   Passed    0.00 sec
+      Start 30: JsonlMaskAlignment
+30/30 Test #30: JsonlMaskAlignment ...............   Passed    0.01 sec
+
+100% tests passed, 0 tests failed out of 30
+
+Total Test time (real) =  13.21 sec

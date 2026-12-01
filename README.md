@@ -620,7 +620,8 @@ MobileFineTuner/
 │   ├── gpt2_medium_lora_finetune/      # GPT-2 Medium LoRA
 │   ├── gemma_3_270m_lora_finetune/     # Gemma 270M LoRA
 │   ├── gemma_3_1b_pt_lora_finetune/    # Gemma 1B-PT LoRA
-│   └── qwen_lora_finetune/             # Qwen2.5-0.5B LoRA
+│   ├── qwen_lora_finetune/             # Qwen2.5-0.5B LoRA
+│   └── qwen_multimodal_projector/      # Qwen2.5-0.5B multimodal projector & FP32 parity suite (see local README.md)
 ├── scripts/                            # Automation and orchestration
 │   ├── android/                        # Native Android build/run helpers
 │   ├── lib/                            # Shared shell helpers

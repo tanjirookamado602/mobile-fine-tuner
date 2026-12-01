@@ -1,0 +1,63 @@
+Test project <REPO_ROOT>/core_backward_ops_worktree/operator/build
+      Start  1: StreamingAttentionParity
+ 1/29 Test  #1: StreamingAttentionParity .........   Passed    0.01 sec
+      Start  2: activation_checkpoint
+ 2/29 Test  #2: activation_checkpoint ............   Passed    0.01 sec
+      Start  3: parameter_offload
+ 3/29 Test  #3: parameter_offload ................   Passed    0.01 sec
+      Start  4: model_memory_optimizations
+ 4/29 Test  #4: model_memory_optimizations .......   Passed    0.30 sec
+      Start  5: PowerMonitor
+ 5/29 Test  #5: PowerMonitor .....................   Passed    0.01 sec
+      Start  6: TensorIteration
+ 6/29 Test  #6: TensorIteration ..................   Passed    0.02 sec
+      Start  7: QwenHead
+ 7/29 Test  #7: QwenHead .........................   Passed    0.01 sec
+      Start  8: ReshapeAutograd
+ 8/29 Test  #8: ReshapeAutograd ..................   Passed    0.01 sec
+      Start  9: QwenReshapeFiniteDifference
+ 9/29 Test  #9: QwenReshapeFiniteDifference ......   Passed    0.38 sec
+      Start 10: QKTSoftmaxGrad
+10/29 Test #10: QKTSoftmaxGrad ...................   Passed    0.01 sec
+      Start 11: RMSNormUnit
+11/29 Test #11: RMSNormUnit ......................   Passed    0.02 sec
+      Start 12: RepeatKVSoftmaxGrad
+12/29 Test #12: RepeatKVSoftmaxGrad ..............   Passed    0.02 sec
+      Start 13: AttentionSingleLayerBackward
+13/29 Test #13: AttentionSingleLayerBackward .....   Passed   12.73 sec
+      Start 14: LoRALinearUnit
+14/29 Test #14: LoRALinearUnit ...................   Passed    0.00 sec
+      Start 15: LoRARoundTrip
+15/29 Test #15: LoRARoundTrip ....................   Passed    0.01 sec
+      Start 16: ModelRegistry
+16/29 Test #16: ModelRegistry ....................   Passed    0.00 sec
+      Start 17: AutoModel
+17/29 Test #17: AutoModel ........................   Passed    0.01 sec
+      Start 18: GPT2LoRATwoStepSmoke
+18/29 Test #18: GPT2LoRATwoStepSmoke .............   Passed    0.00 sec
+      Start 19: GemmaLoRARoundTrip
+19/29 Test #19: GemmaLoRARoundTrip ...............   Passed    0.01 sec
+      Start 20: MemoryEfficientAttentionGrad
+20/29 Test #20: MemoryEfficientAttentionGrad .....   Passed    0.00 sec
+      Start 21: ApplyRoPELayout
+21/29 Test #21: ApplyRoPELayout ..................   Passed    0.00 sec
+      Start 22: AutogradLeafAccum
+22/29 Test #22: AutogradLeafAccum ................   Passed    0.02 sec
+      Start 23: DTypeMixedPrecision
+23/29 Test #23: DTypeMixedPrecision ..............   Passed    0.01 sec
+      Start 24: TensorSlice
+24/29 Test #24: TensorSlice ......................   Passed    0.01 sec
+      Start 25: Concat
+25/29 Test #25: Concat ...........................   Passed    0.00 sec
+      Start 26: SelectedTokenLMLoss
+26/29 Test #26: SelectedTokenLMLoss ..............   Passed    0.00 sec
+      Start 27: TokenizerFactory
+27/29 Test #27: TokenizerFactory .................   Passed    0.01 sec
+      Start 28: TokenizerHFGolden
+28/29 Test #28: TokenizerHFGolden ................   Passed    0.00 sec
+      Start 29: JsonlMaskAlignment
+29/29 Test #29: JsonlMaskAlignment ...............   Passed    0.01 sec
+
+100% tests passed, 0 tests failed out of 29
+
+Total Test time (real) =  13.77 sec

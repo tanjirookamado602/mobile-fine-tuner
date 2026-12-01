@@ -1,0 +1,65 @@
+Test project <REPO_ROOT>/fix_softmax_worktree/operator/build
+      Start  1: StreamingAttentionParity
+ 1/30 Test  #1: StreamingAttentionParity .........   Passed    0.16 sec
+      Start  2: activation_checkpoint
+ 2/30 Test  #2: activation_checkpoint ............   Passed    0.02 sec
+      Start  3: parameter_offload
+ 3/30 Test  #3: parameter_offload ................   Passed    0.01 sec
+      Start  4: model_memory_optimizations
+ 4/30 Test  #4: model_memory_optimizations .......   Passed    0.44 sec
+      Start  5: PowerMonitor
+ 5/30 Test  #5: PowerMonitor .....................   Passed    0.02 sec
+      Start  6: TensorIteration
+ 6/30 Test  #6: TensorIteration ..................   Passed    0.02 sec
+      Start  7: QwenHead
+ 7/30 Test  #7: QwenHead .........................   Passed    0.01 sec
+      Start  8: ReshapeAutograd
+ 8/30 Test  #8: ReshapeAutograd ..................   Passed    0.01 sec
+      Start  9: QwenReshapeFiniteDifference
+ 9/30 Test  #9: QwenReshapeFiniteDifference ......   Passed    0.50 sec
+      Start 10: QKTSoftmaxGrad
+10/30 Test #10: QKTSoftmaxGrad ...................   Passed    0.07 sec
+      Start 11: RMSNormUnit
+11/30 Test #11: RMSNormUnit ......................   Passed    0.03 sec
+      Start 12: RepeatKVSoftmaxGrad
+12/30 Test #12: RepeatKVSoftmaxGrad ..............   Passed    0.01 sec
+      Start 13: AttentionSingleLayerBackward
+13/30 Test #13: AttentionSingleLayerBackward .....   Passed   19.84 sec
+      Start 14: LoRALinearUnit
+14/30 Test #14: LoRALinearUnit ...................   Passed    0.01 sec
+      Start 15: LoRARoundTrip
+15/30 Test #15: LoRARoundTrip ....................   Passed    0.03 sec
+      Start 16: ModelRegistry
+16/30 Test #16: ModelRegistry ....................   Passed    0.01 sec
+      Start 17: AutoModel
+17/30 Test #17: AutoModel ........................   Passed    0.01 sec
+      Start 18: GPT2LoRATwoStepSmoke
+18/30 Test #18: GPT2LoRATwoStepSmoke .............   Passed    0.01 sec
+      Start 19: GemmaLoRARoundTrip
+19/30 Test #19: GemmaLoRARoundTrip ...............   Passed    0.01 sec
+      Start 20: MemoryEfficientAttentionGrad
+20/30 Test #20: MemoryEfficientAttentionGrad .....   Passed    0.01 sec
+      Start 21: ApplyRoPELayout
+21/30 Test #21: ApplyRoPELayout ..................   Passed    0.01 sec
+      Start 22: AutogradLeafAccum
+22/30 Test #22: AutogradLeafAccum ................   Passed    0.03 sec
+      Start 23: DTypeMixedPrecision
+23/30 Test #23: DTypeMixedPrecision ..............   Passed    0.06 sec
+      Start 24: TensorSlice
+24/30 Test #24: TensorSlice ......................   Passed    0.03 sec
+      Start 25: Concat
+25/30 Test #25: Concat ...........................   Passed    0.03 sec
+      Start 26: SelectedTokenLMLoss
+26/30 Test #26: SelectedTokenLMLoss ..............   Passed    0.03 sec
+      Start 27: SoftmaxDoubleAccumulation
+27/30 Test #27: SoftmaxDoubleAccumulation ........   Passed    1.34 sec
+      Start 28: TokenizerFactory
+28/30 Test #28: TokenizerFactory .................   Passed    0.02 sec
+      Start 29: TokenizerHFGolden
+29/30 Test #29: TokenizerHFGolden ................   Passed    0.01 sec
+      Start 30: JsonlMaskAlignment
+30/30 Test #30: JsonlMaskAlignment ...............   Passed    0.03 sec
+
+100% tests passed, 0 tests failed out of 30
+
+Total Test time (real) =  22.98 sec

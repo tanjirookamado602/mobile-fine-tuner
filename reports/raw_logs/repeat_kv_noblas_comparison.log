@@ -1,0 +1,32 @@
+=== core_backward_ops (a2c3650) USE_BLAS=OFF ===
+[RepeatKV] consistency grad K_in vs sum(K_full)=4.46177e-08
+[RepeatKV] dScores engine vs ref=0.471169
+[RepeatKV] dScores engine vs loop=0
+[RepeatKV] analytic check grad K_full vs ref=0.495556
+[RepeatKV] engine gK_full vs (dScores_eng^T @ Q)=0
+[RepeatKV+Softmax] rel_diff dK_in=0.600672 dV_in=0.000803595
+[PASS]
+=== core_backward_ops (a2c3650) USE_BLAS=ON ===
+[RepeatKV] consistency grad K_in vs sum(K_full)=4.46177e-08
+[RepeatKV] dScores engine vs ref=0.47117
+[RepeatKV] dScores engine vs loop=0
+[RepeatKV] analytic check grad K_full vs ref=0.495556
+[RepeatKV] engine gK_full vs (dScores_eng^T @ Q)=0
+[RepeatKV+Softmax] rel_diff dK_in=0.617025 dV_in=0.000798727
+[PASS]
+=== qwen_multimodal_projector (ec2068f) USE_BLAS=OFF ===
+[RepeatKV] consistency grad K_in vs sum(K_full)=1.78471e-08
+[RepeatKV] dScores engine vs ref=0.471169
+[RepeatKV] dScores engine vs loop=0
+[RepeatKV] analytic check grad K_full vs ref=0.495556
+[RepeatKV] engine gK_full vs (dScores_eng^T @ Q)=0
+[RepeatKV+Softmax] rel_diff dK_in=0.661381 dV_in=0.00102756
+[FAIL]
+=== qwen_multimodal_projector (ec2068f) USE_BLAS=ON ===
+[RepeatKV] consistency grad K_in vs sum(K_full)=5.42798e-08
+[RepeatKV] dScores engine vs ref=0.471169
+[RepeatKV] dScores engine vs loop=0
+[RepeatKV] analytic check grad K_full vs ref=0.495556
+[RepeatKV] engine gK_full vs (dScores_eng^T @ Q)=0
+[RepeatKV+Softmax] rel_diff dK_in=0.647295 dV_in=0.000585525
+[PASS]

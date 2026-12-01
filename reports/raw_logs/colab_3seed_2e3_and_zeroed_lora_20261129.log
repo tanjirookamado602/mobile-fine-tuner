@@ -1,0 +1,83 @@
+Sun Nov 29 17:57:29 2026
+Tesla T4 (14.56 GB VRAM)
+
+=== 1. 3-Seed lr=2.0e-03, 10 Epochs, real mode (Seeds: [42, 1337, 2026]) ===
+Running Mode: [real          ] | Seed: 42   ... 
+  [Epoch 0/10] Val Loss: 5.2030
+  [Epoch  1/10] Time:  42.4 s | Train Loss: 3.5910 | Val Loss: 3.3686
+  [Epoch  2/10] Time:  47.3 s | Train Loss: 3.1494 | Val Loss: 3.2631
+  [Epoch  3/10] Time:  49.7 s | Train Loss: 3.0529 | Val Loss: 3.0849
+  [Epoch  4/10] Time:  48.8 s | Train Loss: 2.9557 | Val Loss: 3.0166
+  [Epoch  5/10] Time:  49.1 s | Train Loss: 2.9124 | Val Loss: 2.9807
+  [Epoch  6/10] Time:  49.2 s | Train Loss: 2.8542 | Val Loss: 2.9450
+  [Epoch  7/10] Time:  49.0 s | Train Loss: 2.7893 | Val Loss: 2.9078
+  [Epoch  8/10] Time:  49.0 s | Train Loss: 2.7390 | Val Loss: 2.8823
+  [Epoch  9/10] Time:  48.9 s | Train Loss: 2.6601 | Val Loss: 2.8816
+  [Epoch 10/10] Time:  49.5 s | Train Loss: 2.6780 | Val Loss: 2.8784
+  [Plateau Check] Best Val Loss: 2.8784 at Epoch 10/10 | Avg Epoch Time: 48.3 s
+Done in 483.0 s | Updates: 1250 | Epochs: 10 | Test Loss: 2.8729 | BLEU-4: 0.0000
+
+Running Mode: [real          ] | Seed: 1337 ... 
+  [Epoch 0/10] Val Loss: 5.2059
+  [Epoch  1/10] Time:  49.1 s | Train Loss: 3.6475 | Val Loss: 3.3037
+  [Epoch  2/10] Time:  49.1 s | Train Loss: 3.1459 | Val Loss: 3.1462
+  [Epoch  3/10] Time:  48.8 s | Train Loss: 3.0443 | Val Loss: 3.0199
+  [Epoch  4/10] Time:  49.3 s | Train Loss: 2.9504 | Val Loss: 2.9931
+  [Epoch  5/10] Time:  49.3 s | Train Loss: 2.8709 | Val Loss: 2.9301
+  [Epoch  6/10] Time:  49.0 s | Train Loss: 2.7987 | Val Loss: 2.8835
+  [Epoch  7/10] Time:  48.8 s | Train Loss: 2.7446 | Val Loss: 2.8646
+  [Epoch  8/10] Time:  49.2 s | Train Loss: 2.7019 | Val Loss: 2.8569
+  [Epoch  9/10] Time:  49.0 s | Train Loss: 2.6856 | Val Loss: 2.8571
+  [Epoch 10/10] Time:  49.1 s | Train Loss: 2.6537 | Val Loss: 2.8539
+  [Plateau Check] Best Val Loss: 2.8539 at Epoch 10/10 | Avg Epoch Time: 49.1 s
+Done in 490.6 s | Updates: 1250 | Epochs: 10 | Test Loss: 2.8597 | BLEU-4: 0.1342
+
+Running Mode: [real          ] | Seed: 2026 ... 
+  [Epoch 0/10] Val Loss: 5.1761
+  [Epoch  1/10] Time:  49.2 s | Train Loss: 3.6765 | Val Loss: 3.3804
+  [Epoch  2/10] Time:  49.3 s | Train Loss: 3.1668 | Val Loss: 3.1927
+  [Epoch  3/10] Time:  48.9 s | Train Loss: 3.0574 | Val Loss: 3.0356
+  [Epoch  4/10] Time:  48.6 s | Train Loss: 2.9935 | Val Loss: 3.0228
+  [Epoch  5/10] Time:  49.3 s | Train Loss: 2.8880 | Val Loss: 2.9963
+  [Epoch  6/10] Time:  49.2 s | Train Loss: 2.8307 | Val Loss: 2.9308
+  [Epoch  7/10] Time:  49.2 s | Train Loss: 2.7704 | Val Loss: 2.9088
+  [Epoch  8/10] Time:  48.9 s | Train Loss: 2.7212 | Val Loss: 2.8967
+  [Epoch  9/10] Time:  49.1 s | Train Loss: 2.6853 | Val Loss: 2.8811
+  [Epoch 10/10] Time:  49.1 s | Train Loss: 2.6868 | Val Loss: 2.8811
+  [Plateau Check] Best Val Loss: 2.8811 at Epoch 9/10 | Avg Epoch Time: 49.1 s
+Done in 490.9 s | Updates: 1250 | Epochs: 10 | Test Loss: 2.8712 | BLEU-4: 0.0929
+
+Summary (real, 3 seeds, 1250 updates):
+  Median Test Loss: 2.8712 | IQR: 0.0066 | Mean ± Std: 2.8679 ± 0.0059 | Mean BLEU-4: 0.0757
+
+=== 2. Zeroed-Image LoRA Control (Seed: 42, Projector lr=1e-5 20 ep + LoRA r=16 lr=1e-5 5 ep) ===
+Running Mode: [zeroed        ] | Seed: 42   ... 
+  [Epoch 0/20] Val Loss: 5.0713
+  [Epoch  1/20] Time:  51.4 s | Train Loss: 4.7380 | Val Loss: 4.2950
+  [Epoch  2/20] Time:  47.9 s | Train Loss: 3.8797 | Val Loss: 3.7615
+  [Epoch  3/20] Time:  49.8 s | Train Loss: 3.6214 | Val Loss: 3.6377
+  [Epoch  4/20] Time:  48.8 s | Train Loss: 3.5502 | Val Loss: 3.5863
+  [Epoch  5/20] Time:  49.3 s | Train Loss: 3.5265 | Val Loss: 3.5653
+  [Epoch  6/20] Time:  49.3 s | Train Loss: 3.5040 | Val Loss: 3.5264
+  [Epoch  7/20] Time:  48.6 s | Train Loss: 3.4869 | Val Loss: 3.5138
+  [Epoch  8/20] Time:  49.0 s | Train Loss: 3.4549 | Val Loss: 3.4906
+  [Epoch  9/20] Time:  49.1 s | Train Loss: 3.4099 | Val Loss: 3.4755
+  [Epoch 10/20] Time:  49.5 s | Train Loss: 3.4211 | Val Loss: 3.4626
+  [Epoch 11/20] Time:  49.4 s | Train Loss: 3.4394 | Val Loss: 3.4578
+  [Epoch 12/20] Time:  49.2 s | Train Loss: 3.4194 | Val Loss: 3.4496
+  [Epoch 13/20] Time:  48.8 s | Train Loss: 3.4057 | Val Loss: 3.4430
+  [Epoch 14/20] Time:  49.0 s | Train Loss: 3.3990 | Val Loss: 3.4416
+  [Epoch 15/20] Time:  49.2 s | Train Loss: 3.3996 | Val Loss: 3.4366
+  [Epoch 16/20] Time:  49.1 s | Train Loss: 3.4009 | Val Loss: 3.4332
+  [Epoch 17/20] Time:  49.1 s | Train Loss: 3.3794 | Val Loss: 3.4343
+  [Epoch 18/20] Time:  48.8 s | Train Loss: 3.3905 | Val Loss: 3.4316
+  [Epoch 19/20] Time:  49.2 s | Train Loss: 3.4110 | Val Loss: 3.4310
+  [Epoch 20/20] Time:  49.6 s | Train Loss: 3.3954 | Val Loss: 3.4313
+  [Plateau Check] Best Val Loss: 3.4310 at Epoch 19/20 | Avg Epoch Time: 49.2 s
+  [LoRA Epoch  1/5] Time:  53.6 s | Val Loss: 3.2989
+  [LoRA Epoch  2/5] Time:  53.3 s | Val Loss: 3.2447
+  [LoRA Epoch  3/5] Time:  53.3 s | Val Loss: 3.2054
+  [LoRA Epoch  4/5] Time:  54.0 s | Val Loss: 3.1882
+  [LoRA Epoch  5/5] Time:  53.6 s | Val Loss: 3.1696
+  [LoRA Summary] r=16, lr=1.0e-05 | Trainable: 3,714,305 (0.746%, LoRA=2,162,688) | Peak CUDA: 7359.5 MB | Final Val: 3.1696
+Done in 984.2 s | Updates: 2500 | Epochs: 20 | Test Loss: 3.1911 | BLEU-4: 0.0000

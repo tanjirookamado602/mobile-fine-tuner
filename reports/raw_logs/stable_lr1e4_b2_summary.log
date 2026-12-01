@@ -1,0 +1,12 @@
+=== Stable Free-Running B=2 100-Step (lr=1e-4 Warmup+Cosine, clip_grad_norm=1.0) ===
+  C++ vs PT FP32 : med_rel=2.732e-05, max_rel=4.687e-04 (Step 94), mean_rel=7.288e-05, <=1e-5: 11/100
+  PT 5x perturbed ([201, 202, 203, 204, 205], 1e-7 init noise): med_max_dev=7.025e-06, max_dev=6.291e-05 (Step 100), max_spread=5.207e-05
+    Step   1: PT=5.075089 | C++=5.075144 (rel=1.090e-05) | PT_pert_band=[5.075088, 5.075089] (max_dev=2.819e-07)
+    Step   2: PT=5.880489 | C++=5.880539 (rel=8.426e-06) | PT_pert_band=[5.880488, 5.880490] (max_dev=1.622e-07)
+    Step   5: PT=4.763095 | C++=4.763157 (rel=1.302e-05) | PT_pert_band=[4.763093, 4.763096] (max_dev=5.006e-07)
+    Step  10: PT=5.067703 | C++=5.067746 (rel=8.377e-06) | PT_pert_band=[5.067703, 5.067706] (max_dev=4.705e-07)
+    Step  25: PT=3.249088 | C++=3.249164 (rel=2.354e-05) | PT_pert_band=[3.249083, 3.249087] (max_dev=1.394e-06)
+    Step  50: PT=2.919510 | C++=2.919530 (rel=6.794e-06) | PT_pert_band=[2.919522, 2.919530] (max_dev=6.860e-06)
+    Step  75: PT=1.547147 | C++=1.546945 (rel=1.306e-04) | PT_pert_band=[1.547161, 1.547219] (max_dev=4.638e-05)
+    Step 100: PT=1.370095 | C++=1.369553 (rel=3.959e-04) | PT_pert_band=[1.370117, 1.370182] (max_dev=6.291e-05)
+Saved reports/figures/cpp_vs_pt_stable_lr1e4_b2_100step.png

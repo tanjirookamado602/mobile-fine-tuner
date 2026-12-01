@@ -1,0 +1,7 @@
+Figure 2 (3 seeds [42, 1337, 2026], lr=2e-3):
+  Epoch 0 (Base): mean=5.1950, spread=[5.1761, 5.2059]
+  Epoch 5       : train=2.8904 [2.8709,2.9124] | val=2.9690 [2.9301,2.9963]
+  Epoch 10      : train=2.6728 [2.6537,2.6868] | val=2.8711 [2.8539,2.8811]
+  Test (Ep 10)  : 2.8679 +/- 0.0059
+Saved reports/figures/colab_epoch_val_curve.png
+Saved reports/figures/colab_lora_real_vs_zeroed_control.png
